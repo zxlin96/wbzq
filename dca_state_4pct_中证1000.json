@@ -44,15 +44,15 @@
  "next_trigger": 2.208,
  "next_trigger_pct": -6.2,
  "next_desc": "再跌4.0%补1份@2.208",
- "pe_ttm": 33.8375,
- "pe_pct": 35.839999999999996,
- "pe_date": "20261120",
- "previous_pe_ttm": 35.4974,
- "previous_pe_pct": 40.48,
- "previous_pe_date": "20261119",
+ "pe_ttm": 34.6893,
+ "pe_pct": 37.84,
+ "pe_date": "20261124",
+ "previous_pe_ttm": 34.7732,
+ "previous_pe_pct": 38.16,
+ "previous_pe_date": "20261123",
  "budget_remaining": 14000.0,
  "gate_enabled": true,
- "gate_open": false,
+ "gate_open": true,
  "wallet": 14000.0,
  "holding_value": 5971.85,
  "total_assets": 19971.85,
@@ -3766,8 +3766,8 @@
    47.1,
    40.5,
    35.8,
-   null,
-   null
+   38.2,
+   37.8
   ],
   "buys": [
    [

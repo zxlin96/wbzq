@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>行业总成交额趋势 - 20261201</title>
+    <link rel="stylesheet" href="../../assets/tailwind.css">
+    <script src="../../assets/vendor/echarts-5.5.0.min.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }
+        .glass { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+    </style>
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body data-static-version="3" class="p-4 md:p-8">
+    <div class="max-w-7xl mx-auto">
+        <!-- 标题 -->
+        <div class="glass p-6 mb-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold text-gray-800">📊 行业总成交额趋势</h1>
+                    <p class="text-gray-500 mt-1">日期: 20261201 | Top 10 行业</p>
+                </div>
+                <div class="flex gap-3">
+                    <a href="../../index.html" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                        ← 返回首页
+                    </a>
+                    <a href="stock_selection_20261201.html" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">
+                        查看选股 →
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 统计卡片 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+            <div class="glass p-4">
+                <div class="text-sm text-gray-500">平均成交额</div>
+                <div class="text-2xl font-bold text-blue-600">1,206.23 万</div>
+            </div>
+            <div class="glass p-4">
+                <div class="text-sm text-gray-500">最高成交额行业</div>
+                <div class="text-lg font-bold text-green-600">元器件</div>
+            </div>
+            <div class="glass p-4">
+                <div class="text-sm text-gray-500">数据天数</div>
+                <div class="text-2xl font-bold text-purple-600">30 天</div>
+            </div>
+        </div>
+
+        <!-- 图表 -->
+        <div class="glass p-6">
+            <div id="chart" style="width: 100%; height: 600px;"></div>
+        </div>
+
+        <!-- 数据表格 -->
+        <div class="glass p-6 mt-6">
+            <h2 class="text-lg font-semibold text-gray-800 mb-4">📋 行业成交额详情</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left">
+                    <thead class="text-xs text-gray-700 uppercase bg-gray-100">
+                        <tr>
+                            <th class="px-4 py-3">行业</th>
+                            <th class="px-4 py-3 text-right">平均成交额(万)</th>
+                            <th class="px-4 py-3 text-right">最高成交额(万)</th>
+                            <th class="px-4 py-3 text-right">最低成交额(万)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+
+            <tr class="hover:bg-gray-50">
+                <td class="px-4 py-3 font-medium">专用机械</td>
+                <td class="px-4 py-3 text-right">877.16</td>
+                <td class="px-4 py-3 text-right">2,431.40</td>
+                <td class="px-4 py-3 text-right">13.73</td>
+            </tr>
+
+
+            <tr class="hover:bg-gray-50">
+                <td class="px-4 py-3 font-medium">互联网</td>
+                <td class="px-4 py-3 text-right">610.58</td>
+                <td class="px-4 py-3 text-right">2,111.90</td>
+                <td class="px-4 py-3 text-right">35.09</td>
+            </tr>
+
+
+            <tr class="hover:bg-gray-50">
+                <td class="px-4 py-3 font-medium">元器件</td>
+                <td class="px-4 py-3 text-right">2,049.56</td>
+                <td class="px-4 py-3 text-right">4,788.92</td>
+                <td class="px-4 py-3 text-right">36.61</td>
+            </tr>
+
+
+            <tr class="hover:bg-gray-50">
+                <td class="px-4 py-3 font-medium">化工原料</td>
+                <td class="px-4 py-3 text-right">798.85</td>
+                <td class="px-4 py-3 text-right">1,985.29</td>
+                <td class="px-4 py-3 text-right">7.61</td>
+            </tr>
+
+
+            <tr class="hover:bg-gray-50">
+                <td class="px-4 py-3 font-medium">半导体</td>
+                <td class="px-4 py-3 text-right">1,857.21</td>
+                <td class="px-4 py-3 text-right">5,809.70</td>
+                <td class="px-4 py-3 text-right">33.62</td>
+            </tr>
+
+
+            <tr class="hover:bg-gray-50">
+                <td class="px-4 py-3 font-medium">小金属</td>
+                <td class="px-4 py-3 text-right">843.94</td>
+                <td class="px-4 py-3 text-right">1,913.18</td>
+                <td class="px-4 py-3 text-right">19.62</td>
+            </tr>
+
+
+            <tr class="hover:bg-gray-50">
+                <td class="px-4 py-3 font-medium">汽车配件</td>
+                <td class="px-4 py-3 text-right">639.90</td>
+                <td class="px-4 py-3 text-right">2,306.07</td>
+                <td class="px-4 py-3 text-right">9.31</td>
+            </tr>
+
+
+            <tr class="hover:bg-gray-50">
+                <td class="px-4 py-3 font-medium">电气设备</td>
+                <td class="px-4 py-3 text-right">1,818.49</td>
+                <td class="px-4 py-3 text-right">4,144.49</td>
+                <td class="px-4 py-3 text-right">13.00</td>
+            </tr>
+
+
+            <tr class="hover:bg-gray-50">
+                <td class="px-4 py-3 font-medium">软件服务</td>
+                <td class="px-4 py-3 text-right">1,088.84</td>
+                <td class="px-4 py-3 text-right">2,861.85</td>
+                <td class="px-4 py-3 text-right">28.01</td>
+            </tr>
+
+
+            <tr class="hover:bg-gray-50">
+                <td class="px-4 py-3 font-medium">通信设备</td>
+                <td class="px-4 py-3 text-right">1,645.88</td>
+                <td class="px-4 py-3 text-right">4,018.55</td>
+                <td class="px-4 py-3 text-right">13.10</td>
+            </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const chart = echarts.init(document.getElementById('chart'));
+
+        const option = {
+            title: {
+                text: '行业总成交额趋势（Top 10）',
+                left: 'center',
+                textStyle: { fontSize: 18, fontWeight: 'bold' }
+            },
+            tooltip: {
+                trigger: 'axis',
+                axisPointer: { type: 'cross' },
+                backgroundColor: 'rgba(255,255,255,0.95)',
+                borderColor: '#ccc',
+                borderWidth: 1,
+                textStyle: { color: '#333' }
+            },
+            legend: {
+                data: ["元器件", "半导体", "电气设备", "通信设备", "软件服务", "专用机械", "小金属", "化工原料", "汽车配件", "互联网"],
+                top: 40,
+                type: 'scroll'
+            },
+            grid: {
+                left: '3%',
+                right: '4%',
+                bottom: '15%',
+                top: '20%',
+                containLabel: true
+            },
+            toolbox: {
+                feature: {
+                    saveAsImage: { title: '保存图片' },
+                    dataZoom: { title: { zoom: '区域缩放', back: '还原' } },
+                    restore: { title: '还原' }
+                }
+            },
+            dataZoom: [
+                { type: 'inside', start: 0, end: 100 },
+                { type: 'slider', start: 0, end: 100, bottom: 10 }
+            ],
+            xAxis: {
+                type: 'category',
+                boundaryGap: false,
+                data: ["2026-10-21", "2026-10-22", "2026-10-23", "2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29", "2026-10-30", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-30", "2026-12-01"],
+                axisLabel: { rotate: 45 }
+            },
+            yAxis: {
+                type: 'value',
+                name: '成交额（万元）',
+                axisLabel: {
+                    formatter: function(value) {
+                        return (value / 10000).toFixed(1) + '亿';
+                    }
+                }
+            },
+            series: [{"name": "元器件", "type": "line", "data": [393.72, 1343.08, 301.61, 1465.22, 2225.36, 1296.02, 3312.18, 4414.88, 4009.07, 4788.92, 973.44, 110.61, 984.63, 924.44, 36.61, null, null, 347.75, 1768.58, 4219.62, 3466.77, 3376.13, 4193.85, 4303.21, 1240.81, 1944.52, 1810.61, 36.94, null, null], "smooth": true, "symbol": "circle", "symbolSize": 6, "lineStyle": {"width": 2}, "itemStyle": {"color": "#5470c6"}, "emphasis": {"focus": "series"}}, {"name": "半导体", "type": "line", "data": [75.34, 1449.46, null, 78.06, 741.52, 105.43, 992.88, 3552.72, 2516.08, 5809.7, 182.43, null, null, 283.85, 274.69, null, 92.59, 118.95, 943.93, 3351.45, 3637.85, 2818.81, 4342.92, 4138.67, 2185.69, 3203.1, 3643.41, 33.62, null, null], "smooth": true, "symbol": "circle", "symbolSize": 6, "lineStyle": {"width": 2}, "itemStyle": {"color": "#91cc75"}, "emphasis": {"focus": "series"}}, {"name": "电气设备", "type": "line", "data": [2763.7, 2873.8, 995.28, 676.83, 1149.12, 975.45, 1965.95, 3097.66, 1500.93, 1116.67, 166.23, 43.31, 28.35, 19.04, null, null, 351.54, 1417.63, 3225.08, 4071.49, 3758.06, 3592.33, 4144.49, 3767.48, 1907.98, 2660.29, 2698.28, 119.36, 13.0, null], "smooth": true, "symbol": "circle", "symbolSize": 6, "lineStyle": {"width": 2}, "itemStyle": {"color": "#fac858"}, "emphasis": {"focus": "series"}}, {"name": "通信设备", "type": "line", "data": [1678.61, 2926.46, 13.1, 488.19, 864.19, 777.88, 1088.81, 1648.57, 3069.51, 4018.55, 279.18, 163.49, 2531.66, 2456.01, null, null, null, 50.75, 532.79, 2903.46, 2447.55, 2854.36, 3082.41, 3990.96, 882.99, 1321.96, 945.94, 129.48, null, null], "smooth": true, "symbol": "circle", "symbolSize": 6, "lineStyle": {"width": 2}, "itemStyle": {"color": "#ee6666"}, "emphasis": {"focus": "series"}}, {"name": "软件服务", "type": "line", "data": [237.28, 698.99, 137.61, 97.13, 219.22, 592.79, 805.77, 2861.85, 1266.55, 831.64, 276.67, null, null, 38.25, null, null, 215.93, 905.09, 1593.26, 2337.43, 2107.1, 2382.58, 2554.44, 1898.82, 973.71, 1284.96, 1787.2, 28.01, null, null], "smooth": true, "symbol": "circle", "symbolSize": 6, "lineStyle": {"width": 2}, "itemStyle": {"color": "#73c0de"}, "emphasis": {"focus": "series"}}, {"name": "专用机械", "type": "line", "data": [637.46, 918.37, 90.25, 103.88, 511.84, 327.88, 867.95, 1574.38, 1395.04, 1243.63, 336.2, 143.52, 141.64, 108.79, 43.48, null, 50.15, 583.62, 996.7, 2104.06, 2301.66, 1998.88, 2369.39, 2431.4, 1260.9, 1442.37, 1372.3, 50.17, 17.87, 13.73], "smooth": true, "symbol": "circle", "symbolSize": 6, "lineStyle": {"width": 2}, "itemStyle": {"color": "#3ba272"}, "emphasis": {"focus": "series"}}, {"name": "小金属", "type": "line", "data": [887.52, 1181.83, null, 274.96, 56.4, 38.23, 452.67, 884.92, 352.15, 248.87, 57.67, null, null, 19.62, null, null, null, 495.58, 1242.46, 1913.18, 1726.3, 1518.63, 1831.01, 1250.89, 918.46, 1131.03, 1240.46, null, null, null], "smooth": true, "symbol": "circle", "symbolSize": 6, "lineStyle": {"width": 2}, "itemStyle": {"color": "#fc8452"}, "emphasis": {"focus": "series"}}, {"name": "化工原料", "type": "line", "data": [1013.42, 1724.33, 838.78, 303.19, 596.58, 574.65, 785.76, 1255.37, 795.62, 582.23, 185.32, null, 8.34, 24.43, 98.83, 95.31, 358.47, 725.26, 1122.42, 1340.74, 1462.28, 1396.96, 1985.29, 1595.22, 608.48, 1503.45, 1351.62, 27.96, 7.61, null], "smooth": true, "symbol": "circle", "symbolSize": 6, "lineStyle": {"width": 2}, "itemStyle": {"color": "#9a60b4"}, "emphasis": {"focus": "series"}}, {"name": "汽车配件", "type": "line", "data": [152.01, 503.91, 45.32, 77.6, 185.8, 126.83, 270.35, 831.37, 594.04, 842.99, 249.32, 88.65, 139.51, 91.99, 10.05, 9.31, 165.3, 266.69, 826.35, 1629.93, 1797.14, 1833.92, 2306.07, 1879.53, 499.32, 1132.13, 1709.36, 171.59, 120.77, null], "smooth": true, "symbol": "circle", "symbolSize": 6, "lineStyle": {"width": 2}, "itemStyle": {"color": "#ea7ccc"}, "emphasis": {"focus": "series"}}, {"name": "互联网", "type": "line", "data": [384.83, 1015.65, 71.6, 80.51, 92.07, 36.32, 110.53, 1126.56, 64.71, 80.62, 35.09, 68.88, 38.66, 48.53, 76.43, null, 190.75, 381.7, 1095.5, 2111.9, 1608.32, 1641.0, 2024.29, 1971.66, 1099.8, 1051.94, 998.34, 96.35, 64.52, 39.89], "smooth": true, "symbol": "circle", "symbolSize": 6, "lineStyle": {"width": 2}, "itemStyle": {"color": "#ff9f7f"}, "emphasis": {"focus": "series"}}]
+        };
+
+        chart.setOption(option);
+
+        window.addEventListener('resize', () => chart.resize());
+    </script>
+</body>
+</html>

@@ -49,7 +49,8 @@ jobs:
           python generate_reports_json.py
           npm run build:css
           python -m unittest discover -s test -p test_static_site.py -v
-          python static_site.py build
+          python static_site.py build ${{ vars.WBZQ_COMPRESS_CHARTS == 'false' && '--no-compress-charts' || '--compress-charts' }}
+          du -sh dist
           python scripts/validate_static_site.py --root dist
           node scripts/validate_site_js.cjs dist
 

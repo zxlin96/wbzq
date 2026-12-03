@@ -6,6 +6,7 @@ is fetched or recalculated by this module.
 """
 
 import argparse
+import gzip
 import html
 import hashlib
 import json
@@ -18,6 +19,7 @@ import shutil
 
 SOURCE_ROOT = Path(__file__).resolve().parent
 CHART_DECL = re.compile(r"const (stockCharts|chartsData)\s*=\s*")
+CHART_BASE = re.compile(r'(<body\b[^>]*\sdata-chart-base="([^"]+)")', re.I)
 SCRIPT = re.compile(r"<script\b([^>]*)>([\s\S]*?)</script>", re.I)
 STATIC_VERSION = "3"
 LEGACY_REPORTS = ('daily_first_j13_interactive.html', 'first_j13_step_daily_count.html',
@@ -223,7 +225,35 @@ def optimize_site(root):
     return {"pages": len(pages), "changed": changed}
 
 
-def build_site(root, destination):
+def compress_stock_charts(root):
+    """Compress the chart files and update their loaders in a built site."""
+    loader = root / "assets/site.js"
+    version = hashlib.sha256(loader.read_bytes()).hexdigest()[:12]
+    for page in public_pages(root):
+        content = page.read_text(encoding="utf-8")
+        match = CHART_BASE.search(content)
+        if not match:
+            continue
+        directory = (page.parent / html.unescape(match[2])).resolve()
+        if not directory.is_relative_to(root):
+            raise ValueError(f"{page.relative_to(root)}: chart path escapes public directory")
+        for payload in directory.glob("*.json"):
+            if payload.name == "manifest.json":
+                continue
+            packed = gzip.compress(payload.read_bytes(), compresslevel=6, mtime=0)
+            payload.with_suffix(".json.gz").write_bytes(packed)
+            payload.unlink()
+
+        # Force the compatible loader even if the browser cached the earlier script.
+        script_url = relative_url(loader, page.parent)
+        if f'src="{script_url}"' not in content:
+            raise ValueError(f"{page.relative_to(root)}: missing shared chart loader")
+        content = CHART_BASE.sub(r'\1 data-chart-compression="gzip"', content, count=1)
+        content = content.replace(f'src="{script_url}"', f'src="{script_url}?v={version}"', 1)
+        page.write_text(content, encoding="utf-8")
+
+
+def build_site(root, destination, *, compress_charts=False):
     """Publish only public reports, their referenced CSVs, and static assets."""
     root, destination = Path(root).resolve(), Path(destination).resolve()
     if (destination == root or root.is_relative_to(destination)
@@ -251,6 +281,8 @@ def build_site(root, destination):
         for value in report.values():
             if isinstance(value, str) and re.fullmatch(r"(?:c154|c432|macd|multi_indicator)_result_\d{8}\.csv", value):
                 shutil.copy2(root / value, destination / value)
+    if compress_charts:
+        compress_stock_charts(destination)
     (destination / ".nojekyll").touch()
     return destination
 
@@ -260,8 +292,10 @@ if __name__ == "__main__":
     parser.add_argument("command", choices=["optimize", "build"])
     parser.add_argument("--root", default=".")
     parser.add_argument("--output", default="dist")
+    parser.add_argument("--compress-charts", action=argparse.BooleanOptionalAction, default=False,
+                        help="publish gzip-compressed stock chart payloads")
     args = parser.parse_args()
     if args.command == "optimize":
         print(json.dumps(optimize_site(args.root)))
     else:
-        print(build_site(args.root, Path(args.root) / args.output))
+        print(build_site(args.root, Path(args.root) / args.output, compress_charts=args.compress_charts))

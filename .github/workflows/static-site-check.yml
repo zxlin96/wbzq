@@ -34,7 +34,7 @@ jobs:
           python static_site.py optimize
           python generate_reports_json.py
           npm run build:css
-          python static_site.py build
+          python static_site.py build --compress-charts
           python scripts/validate_static_site.py --root dist
           node scripts/validate_site_js.cjs dist
       - run: python -m playwright install --with-deps chromium

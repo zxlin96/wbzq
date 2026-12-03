@@ -1,5 +1,6 @@
 """Offline regression tests for static publishing (standard-library only)."""
 from contextlib import contextmanager
+import gzip
 import json
 import os
 from pathlib import Path
@@ -9,6 +10,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from generate_reports_json import generate_reports_json, REPORT_TYPES, CSV_TYPES
+from scripts.validate_static_site import validate_site
 from static_site import optimize_html, write_report, build_site
 
 
@@ -121,6 +123,37 @@ function closeModal() { document.getElementById('chartModal').style.display = 'n
         unmanaged = self.root / 'unmanaged'; unmanaged.mkdir()
         with self.assertRaises(ValueError):
             build_site(self.root, unmanaged)
+
+    def test_compressed_build_can_be_rolled_back_without_changing_source(self):
+        report = Path('html/20261022/stock_selection_20261022.html')
+        legacy = Path('stock_selection_20260304.html')
+        chart = {'600000.SH': {'name': '测试', 'dates': [], 'candlestick': [], 'volume': []}}
+        document = ('<html><head></head><body><script>const stockCharts = '
+                    + json.dumps(chart, ensure_ascii=False) + ';</script></body></html>')
+        with chdir(self.root):
+            write_report(report, document)
+            write_report(legacy, document)
+            generate_reports_json()
+        output = self.root / 'dist'
+        build_site(self.root, output, compress_charts=True)
+        for page in (report, legacy):
+            chart_dir = page.with_suffix('.data')
+            payload = chart_dir / '600000.SH.json'
+            packed = chart_dir / '600000.SH.json.gz'
+            self.assertEqual(gzip.decompress((output / packed).read_bytes()), (self.root / payload).read_bytes())
+            self.assertFalse((output / payload).exists())
+            self.assertTrue((output / chart_dir / 'manifest.json').is_file())
+            self.assertIn('data-chart-compression="gzip"', (output / page).read_text())
+            self.assertIn('site.js?v=', (output / page).read_text())
+            self.assertNotIn('data-chart-compression', (self.root / page).read_text())
+        self.assertEqual(validate_site(output)['errors'], [])
+        build_site(self.root, output)
+        for page in (report, legacy):
+            chart_dir = output / page.with_suffix('.data')
+            self.assertTrue((chart_dir / '600000.SH.json').is_file())
+            self.assertFalse((chart_dir / '600000.SH.json.gz').exists())
+            self.assertNotIn('data-chart-compression', (output / page).read_text())
+        self.assertEqual(validate_site(output)['errors'], [])
 
     def test_embedded_plotly_is_shared_without_changing_its_code(self):
         library = '/** plotly.js v3.1.0; MIT */\n' + (' ' * 1_000_000) + 'window.Plotly = {};'

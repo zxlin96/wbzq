@@ -65,7 +65,13 @@ https://你的用户名.github.io/wbzq/
 ### deploy-pages.yml
 - 监听 `stock-strategy.yml` 成功完成事件，或手动触发
 - 检出报告分支，构建并校验独立的 `dist/` 发布目录
-- 仅将公开页面、图表 JSON、静态资源及索引引用的 CSV 部署到 GitHub Pages
+- 将公开页面、无损压缩的个股图表、静态资源及索引引用的 CSV 部署到 GitHub Pages
+
+### 图表压缩的发布与回滚
+
+首次发布后，用桌面和手机分别打开最新报告与一份历史报告的个股图表，并观察至少一次定时发布。遇到可复现的图表加载失败时，可立即回滚压缩格式。
+
+在仓库的 **Settings → Secrets and variables → Actions → Variables** 将 `WBZQ_COMPRESS_CHARTS` 设为 `false`，再手动运行 **Deploy to GitHub Pages**，用当前报告重建未压缩的站点。定时发布也会沿用该设置。修复并验证后，删除变量或将它改为 `true` 即可恢复压缩。
 
 ### static-site-check.yml
 - 在 Pull Request 或手动触发时执行生成器回归测试
@@ -82,7 +88,7 @@ python static_site.py optimize
 python generate_reports_json.py
 npm run build:css
 python -m unittest discover -s test -p 'test_static*.py' -v
-python static_site.py build
+python static_site.py build --compress-charts
 python scripts/validate_static_site.py --root dist
 node scripts/validate_site_js.cjs dist
 ```
@@ -105,7 +111,7 @@ python scripts/test_static_site_browser.py --root dist --output test-results
 
 发布目录兼容旧版根目录的选股与趋势报告地址。旧报告重复内嵌的 Plotly 3.1.0 已提取为同一份本地资源，保留原许可证和代码；多个旧报告可复用浏览器缓存。
 
-每个股票报告旁的 `同名.data/` 目录保存个股 JSON 和 `manifest.json`。发布时应完整保留该目录。首次打开报告只加载表格，点击股票后加载对应 JSON 与本地 ECharts；同一页面内再次查看使用缓存。弹窗统一管理缩放、Esc、焦点和请求状态。
+每个股票报告旁的 `同名.data/` 目录保存个股 JSON 和 `manifest.json`。压缩构建在 `dist/` 中把个股文件发布为 `.json.gz`。点击股票后才加载图表数据与本地 ECharts，同一页面内再次查看使用缓存。需要兼容解压的浏览器会按需加载本地 fflate。弹窗统一管理缩放、Esc、焦点和请求状态。
 
 Tailwind 固定为 3.4.17，编译结果位于 `assets/tailwind.css`；扫描 HTML、前端脚本和 Python 模板。新增样式后运行 `npm run build:css`。ECharts 固定为 5.5.0，文件及许可证位于 `assets/vendor/`。依赖版本记录在 `package-lock.json`。
 

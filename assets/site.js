@@ -2,7 +2,41 @@
 (() => {
     'use strict';
     const cache = new Map();
-    async function loadJSON(url, {reload = false} = {}) {
+    const gzipFallbackURL = new URL('vendor/fflate-0.8.3.min.js', document.currentScript.src).href;
+    let gzipFallbackPromise = null;
+
+    function loadScript(src, isReady, message) {
+        return new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            const fail = () => { script.remove(); reject(new Error(message)); };
+            script.src = src;
+            script.onload = () => isReady() ? resolve() : fail();
+            script.onerror = fail;
+            document.head.append(script);
+        });
+    }
+
+    async function readGzipJSON(response) {
+        const bytes = new Uint8Array(await response.arrayBuffer());
+        // Some hosts send gzip as Content-Encoding, which fetch decodes first.
+        if (bytes[0] !== 0x1f || bytes[1] !== 0x8b) {
+            return JSON.parse(new TextDecoder().decode(bytes));
+        }
+        if (typeof DecompressionStream === 'function') {
+            const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+            return new Response(stream).json();
+        }
+        if (!window.fflate?.gunzipSync) {
+            if (!gzipFallbackPromise) {
+                gzipFallbackPromise = loadScript(gzipFallbackURL, () => window.fflate?.gunzipSync, '图表解压组件加载失败')
+                    .catch(error => { gzipFallbackPromise = null; throw error; });
+            }
+            await gzipFallbackPromise;
+        }
+        return JSON.parse(new TextDecoder().decode(window.fflate.gunzipSync(bytes)));
+    }
+
+    async function loadJSON(url, {reload = false, fallback = null} = {}) {
         const key = new URL(url, document.baseURI).href;
         if (reload) cache.delete(key);
         if (!cache.has(key)) {
@@ -10,9 +44,14 @@
                 const controller = new AbortController();
                 const timer = setTimeout(() => controller.abort(), 15000);
                 try {
-                    const response = await fetch(key, {signal: controller.signal});
+                    let target = key;
+                    let response = await fetch(target, {signal: controller.signal});
+                    if (response.status === 404 && fallback) {
+                        target = new URL(fallback, document.baseURI).href;
+                        response = await fetch(target, {signal: controller.signal});
+                    }
                     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                    return await response.json();
+                    return target.endsWith('.json.gz') ? await readGzipJSON(response) : await response.json();
                 } finally { clearTimeout(timer); }
             })();
             cache.set(key, pending);
@@ -35,13 +74,8 @@
     function ensureECharts() {
         if (window.echarts) return Promise.resolve();
         if (!echartsPromise) {
-            echartsPromise = new Promise((resolve, reject) => {
-                const script = document.createElement('script');
-                script.src = document.body.dataset.echartsSrc;
-                script.onload = () => window.echarts ? resolve() : reject(new Error('图表组件加载失败'));
-                script.onerror = () => { script.remove(); reject(new Error('图表组件加载失败')); };
-                document.head.append(script);
-            }).catch(error => { echartsPromise = null; throw error; });
+            echartsPromise = loadScript(document.body.dataset.echartsSrc, () => window.echarts, '图表组件加载失败')
+                .catch(error => { echartsPromise = null; throw error; });
         }
         return echartsPromise;
     }
@@ -86,8 +120,14 @@
             modal.querySelectorAll('#stockInfoPanel, #detailTable').forEach(node => node.style.visibility = 'hidden');
             modal.querySelector('.close')?.focus();
             try {
+                const chartURL = document.body.dataset.chartBase + encodeURIComponent(code) + '.json';
+                const compressed = document.body.dataset.chartCompression === 'gzip';
                 const [data] = await Promise.all([
-                    loadJSON(document.body.dataset.chartBase + encodeURIComponent(code) + '.json'), ensureECharts()
+                    loadJSON(compressed ? chartURL + '.gz' : chartURL, {
+                        // Cached report pages can outlive a deployment or rollback.
+                        fallback: compressed ? chartURL : chartURL + '.gz'
+                    }),
+                    ensureECharts()
                 ]);
                 if (current !== request || modal.style.display === 'none') return null;
                 if (!Array.isArray(data.dates) || !Array.isArray(data.candlestick) || !Array.isArray(data.volume)) {

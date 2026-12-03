@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Validate public links, indexes, assets and every lazy chart payload offline."""
 import argparse
+import gzip
 from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
 import sys
 from urllib.parse import unquote, urlsplit
+import zlib
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from generate_reports_json import REPORT_TYPES, CSV_TYPES
@@ -18,6 +20,7 @@ class Page(HTMLParser):
         super().__init__()
         self.links = []
         self.charts = None
+        self.chart_suffix = '.json'
         self.stock_count = None
         self.external_runtime = []
 
@@ -31,6 +34,8 @@ class Page(HTMLParser):
                 self.external_runtime.append(attrs['src'])
         if tag == 'body':
             self.charts = attrs.get('data-chart-base')
+            if attrs.get('data-chart-compression') == 'gzip':
+                self.chart_suffix = '.json.gz'
             if attrs.get('data-echarts-src'):
                 self.links.append(attrs['data-echarts-src'])
         if tag == 'meta' and attrs.get('name') == 'report-stock-count':
@@ -40,7 +45,9 @@ class Page(HTMLParser):
 def strict_json(path):
     def reject(value):
         raise ValueError(f'Non-JSON number {value}')
-    return json.loads(path.read_text(encoding='utf-8'), parse_constant=reject)
+    opener = gzip.open if path.suffix == '.gz' else open
+    with opener(path, 'rt', encoding='utf-8') as stream:
+        return json.load(stream, parse_constant=reject)
 
 
 def validate_site(root):
@@ -74,7 +81,7 @@ def validate_site(root):
                 for code in manifest:
                     if not re.fullmatch(r'[A-Za-z0-9_.-]+', code):
                         raise ValueError('Unsafe stock code')
-                    data = strict_json(directory / f'{code}.json')
+                    data = strict_json(directory / f'{code}{page.chart_suffix}')
                     n = len(data['dates'])
                     if len(data['candlestick']) != n or len(data['volume']) != n:
                         raise ValueError(f'{code}: inconsistent primary series lengths')
@@ -87,7 +94,7 @@ def validate_site(root):
                     if any('value' not in value for value in data['volume']):
                         raise ValueError(f'{code}: missing volume value')
                     payload_count += 1
-        except (ValueError, OSError, KeyError, TypeError) as error:
+        except (ValueError, OSError, KeyError, TypeError, EOFError, zlib.error) as error:
             errors.append(f'{path.relative_to(root)}: {error}')
     try:
         index = strict_json(root / 'reports.json')

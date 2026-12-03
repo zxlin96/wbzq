@@ -25,6 +25,10 @@ class Handler(SimpleHTTPRequestHandler):
         return super().translate_path(path.removeprefix('/project'))
 
 
+def chart_request_pattern(code):
+    return re.compile(rf'\.data/{re.escape(code)}\.json(?:\.gz)?$')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', default='dist')
@@ -198,7 +202,7 @@ def main():
         def chart_retry():
             page.goto(base + target.relative_to(root).as_posix(), wait_until='networkidle')
             manifest = json.loads(target.with_suffix('.data').joinpath('manifest.json').read_text())
-            code = manifest[0]; pattern = '**/*.data/' + code + '.json'; failed = [True]
+            code = manifest[0]; pattern = chart_request_pattern(code); failed = [True]
             def fail_once(route):
                 if failed.pop() if failed else False:
                     route.fulfill(status=503, body='unavailable')
@@ -217,7 +221,7 @@ def main():
         def cancellation():
             page.goto(base + target.relative_to(root).as_posix(), wait_until='networkidle')
             codes = json.loads(target.with_suffix('.data').joinpath('manifest.json').read_text())[:2]
-            pattern = '**/*.data/' + codes[0] + '.json'
+            pattern = chart_request_pattern(codes[0])
             pending = []
             def hold(route): pending.append(route)
             page.route(pattern, hold)
@@ -242,6 +246,31 @@ def main():
             assert not page.locator('#chartModal').is_visible(), '取消的请求重新打开了弹窗'
             page.unroute(pattern, hold)
         check('图表：切换股票与关闭弹窗时忽略过期请求', cancellation)
+
+        def chart_format_switch():
+            page.goto(base + target.relative_to(root).as_posix(), wait_until='networkidle')
+            code = json.loads(target.with_suffix('.data').joinpath('manifest.json').read_text())[0]
+            page.evaluate("""() => {
+                const {dataset} = document.body;
+                if (dataset.chartCompression === 'gzip') delete dataset.chartCompression;
+                else dataset.chartCompression = 'gzip';
+            }""")
+            page.evaluate('code => openChart(code)', code)
+            page.wait_for_function("document.querySelector('#klineChart canvas') !== null")
+            page.keyboard.press('Escape')
+        check('图表：发布格式切换时兼容缓存页面', chart_format_switch)
+
+        def gzip_compatibility():
+            page.goto(base + target.relative_to(root).as_posix(), wait_until='networkidle')
+            if page.locator('body').get_attribute('data-chart-compression') != 'gzip':
+                return
+            code = json.loads(target.with_suffix('.data').joinpath('manifest.json').read_text())[0]
+            page.evaluate("() => { window.DecompressionStream = undefined; }")
+            with page.expect_request('**/fflate-*.min.js'):
+                page.evaluate('code => openChart(code)', code)
+                page.wait_for_function("document.querySelector('#klineChart canvas') !== null")
+            page.keyboard.press('Escape')
+        check('图表：缺少浏览器原生解压时按需加载兼容代码', gzip_compatibility)
 
         def library_retry():
             page.goto(base + target.relative_to(root).as_posix(), wait_until='networkidle')

@@ -807,6 +807,17 @@
       "reason": "周线J=1.57, 金额=3000",
       "total_shares": 5605.0977,
       "avg_cost": 2.1409
+    },
+    {
+      "date": "20261204",
+      "action": "BUY",
+      "price": 2.137,
+      "amount": 3000.0,
+      "shares": 1403.8372,
+      "round": 12,
+      "reason": "J回升=15.89, 剩余预算投入=3000",
+      "total_shares": 7008.9349,
+      "avg_cost": 2.1401
     }
   ],
   "positions": [
@@ -817,7 +828,7 @@
       "total_invested": 15000.0,
       "total_sell_amount": 7054.588078605061,
       "dca_active": true,
-      "j_peak": 91.56285874078343,
+      "j_peak": 91.56285875081136,
       "pullback_sold": true,
       "sell_stage": 3,
       "waiting_golden": false,
@@ -904,11 +915,11 @@
         }
       ],
       "week_invested": [
-        "20220121",
-        "20220218",
-        "20220114",
         "20220128",
-        "20220211"
+        "20220121",
+        "20220211",
+        "20220114",
+        "20220218"
       ],
       "base_shares": 15711.777457917731,
       "pending_sell": null
@@ -920,7 +931,7 @@
       "total_invested": 15000.0,
       "total_sell_amount": 7639.512868786467,
       "dca_active": true,
-      "j_peak": 110.84696520699043,
+      "j_peak": 110.84696520700996,
       "pullback_sold": false,
       "sell_stage": 3,
       "waiting_golden": false,
@@ -1011,10 +1022,10 @@
         }
       ],
       "week_invested": [
-        "20220513",
         "20220527",
-        "20220602",
-        "20220520"
+        "20220513",
+        "20220520",
+        "20220602"
       ],
       "base_shares": 17670.42298100185,
       "pending_sell": null
@@ -1026,7 +1037,7 @@
       "total_invested": 15000.0,
       "total_sell_amount": 7642.470242037634,
       "dca_active": true,
-      "j_peak": 97.74311610317207,
+      "j_peak": 97.7431161031721,
       "pullback_sold": false,
       "sell_stage": 3,
       "waiting_golden": false,
@@ -1128,9 +1139,9 @@
         }
       ],
       "week_invested": [
-        "20220930",
         "20221014",
         "20221021",
+        "20220930",
         "20220916",
         "20220923"
       ],
@@ -1220,10 +1231,10 @@
         }
       ],
       "week_invested": [
-        "20230113",
         "20230106",
+        "20221230",
         "20230120",
-        "20221230"
+        "20230113"
       ],
       "base_shares": 18552.331518692845,
       "pending_sell": null
@@ -1300,8 +1311,8 @@
         }
       ],
       "week_invested": [
-        "20230818",
         "20230901",
+        "20230818",
         "20230825"
       ],
       "base_shares": 13421.522084860582,
@@ -1573,9 +1584,9 @@
         }
       ],
       "week_invested": [
-        "20240802",
         "20240816",
-        "20240809"
+        "20240809",
+        "20240802"
       ],
       "base_shares": 10497.836102978483,
       "pending_sell": null
@@ -1795,11 +1806,11 @@
         }
       ],
       "week_invested": [
-        "20260313",
         "20260206",
-        "20260306",
+        "20260313",
         "20260227",
-        "20260213"
+        "20260213",
+        "20260306"
       ],
       "base_shares": 8306.85216082838,
       "pending_sell": null
@@ -1913,23 +1924,23 @@
         }
       ],
       "week_invested": [
-        "20260724",
-        "20260807",
-        "20260731",
+        "20260710",
         "20260717",
-        "20260710"
+        "20260731",
+        "20260807",
+        "20260724"
       ],
       "base_shares": 6973.999004708521,
       "pending_sell": null
     },
     {
       "round_id": 12,
-      "shares": 5605.097705352074,
-      "total_cost": 12000.0,
-      "total_invested": 12000.0,
+      "shares": 7008.934860242107,
+      "total_cost": 15000.0,
+      "total_invested": 15000.0,
       "total_sell_amount": 0.0,
       "dca_active": true,
-      "j_peak": 2.5929600360248486,
+      "j_peak": 15.888650775718226,
       "pullback_sold": false,
       "sell_stage": 0,
       "waiting_golden": false,
@@ -1937,10 +1948,10 @@
       "price_below_dk_sold": false,
       "round_budget": 15000,
       "round_periods": 5,
-      "buy_count": 4,
-      "dca_exited": false,
-      "dca_exit_date": "",
-      "dca_exit_amount": 0.0,
+      "buy_count": 5,
+      "dca_exited": true,
+      "dca_exit_date": "20261204",
+      "dca_exit_amount": 3000.0,
       "cycle_low": 2.049,
       "j_high_done": false,
       "trades": [
@@ -1987,15 +1998,27 @@
           "reason": "周线J=1.57, 金额=3000",
           "total_shares": 5605.0977,
           "avg_cost": 2.1409
+        },
+        {
+          "date": "20261204",
+          "action": "BUY",
+          "price": 2.137,
+          "amount": 3000.0,
+          "shares": 1403.8372,
+          "round": 12,
+          "reason": "J回升=15.89, 剩余预算投入=3000",
+          "total_shares": 7008.9349,
+          "avg_cost": 2.1401
         }
       ],
       "week_invested": [
-        "20261127",
+        "20261204",
         "20261106",
+        "20261127",
         "20261120",
         "20261113"
       ],
-      "base_shares": 5605.097705352074,
+      "base_shares": 7008.934860242107,
       "pending_sell": null
     }
   ]

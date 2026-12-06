@@ -1,5 +1,5 @@
 {
-  "lastUpdate": "2026-12-04",
+  "lastUpdate": "2026-12-06",
   "etf_list": [
     {
       "name": "红利低波",
@@ -16,8 +16,8 @@
       "positions": [
         {
           "round_id": 1,
-          "shares": 69670.0196,
-          "avg_cost": 0.942,
+          "shares": 69850.2784,
+          "avg_cost": 0.9416,
           "sell_stage": 0,
           "j_peak": 73.27,
           "dca_active": false,
@@ -27,11 +27,11 @@
           "action_label": "持有（仓位50%）",
           "action_color": "#3498db",
           "action_detail": "周线J=73.27，未触发100/0，维持当前仓位50%",
-          "return_pct": 74.94,
+          "return_pct": 75.39,
           "total_invested": 100000.0,
           "position_ratio": 0.495822,
           "target_ratio": null,
-          "portfolio_value": 174940.21
+          "portfolio_value": 175392.84
         }
       ],
       "last_date": "20261204",
@@ -39,28 +39,29 @@
       "weekly_j": 73.27,
       "weekly_k": 76.92,
       "weekly_d": 78.75,
-      "shares": 69670.0196,
-      "avg_cost": 0.942,
-      "loss_pct": 74.94,
+      "shares": 69850.2784,
+      "avg_cost": 0.9416,
+      "loss_pct": 75.39,
       "total_invested": 100000.0,
-      "total_return": 74940.2,
-      "return_pct": 74.94,
+      "total_return": 75392.83,
+      "return_pct": 75.39,
       "trade_count": 18,
       "recent_trades": [
         {
           "date": "20261123",
           "action": "SELL",
           "price": 1.266,
-          "amount": 2418.21,
-          "shares": 1911.0767,
+          "amount": 2424.47,
+          "shares": 1916.0213,
           "reason": "周线J=100.37>100，减到50%",
-          "total_shares": 69670.0196,
+          "total_shares": 69850.2784,
           "ratio_after": 0.5
         }
       ],
       "previous_week_date": "20261127",
       "previous_weekly_j": 85.66465985502808,
-      "weekly_j_change": -12.395791666352892
+      "weekly_j_change": -12.395791666352892,
+      "decision_source": "ledger"
     },
     {
       "name": "纳指100",
@@ -339,7 +340,8 @@
       ],
       "previous_week_date": "20261127",
       "previous_weekly_j": 1.5654517334362055,
-      "weekly_j_change": 14.32319904228202
+      "weekly_j_change": 14.32319904228202,
+      "decision_source": "live_execution_state"
     },
     {
       "name": "标普500",
@@ -599,7 +601,8 @@
       ],
       "previous_week_date": "20261127",
       "previous_weekly_j": 23.330934382205314,
-      "weekly_j_change": 11.15166572038487
+      "weekly_j_change": 11.15166572038487,
+      "decision_source": "live_execution_state"
     },
     {
       "name": "日经225",
@@ -608,7 +611,7 @@
       "action_label": "R14 超预算·持有等卖",
       "action_color": "#3498db",
       "action": "hold_fully_invested",
-      "action_detail": "R1 已卖满50%，剩余2125份永久持有，不再触发卖出 | R2 已卖满50%，剩余2230份永久持有，不再触发卖出 | R3 已卖满50%，剩余2537份永久持有，不再触发卖出 | R4 已卖满50%，剩余2535份永久持有，不再触发卖出 | R5 已卖满50%，剩余2408份永久持有，不再触发卖出 | R6 已卖满50%，剩余2061份永久持有，不再触发卖出 | R7 已卖满50%，剩余2121份永久持有，不再触发卖出 | R8 已卖满50%，剩余1765份永久持有，不再触发卖出 | R9 已卖满50%，剩余1774份永久持有，不再触发卖出 | R10 已卖满50%，剩余1766份永久持有，不再触发卖出 | R11 已卖满50%，剩余1352份永久持有，不再触发卖出 | R12 已卖满50%，剩余1326份永久持有，不再触发卖出 | R13 已卖满50%，剩余1103份永久持有，不再触发卖出 | R14 已投入5000元(超预算)，J=13.52，等J回落继续定投或等卖出信号 ｜ 依据20261204收盘周线（下次周线更新：本周最后一个交易日收盘后）",
+      "action_detail": "R1 已卖满50%，剩余2118份永久持有，不再触发卖出 | R2 已卖满50%，剩余2230份永久持有，不再触发卖出 | R3 已卖满50%，剩余2537份永久持有，不再触发卖出 | R4 已卖满50%，剩余2535份永久持有，不再触发卖出 | R5 已卖满50%，剩余2408份永久持有，不再触发卖出 | R6 已卖满50%，剩余2061份永久持有，不再触发卖出 | R7 已卖满50%，剩余2121份永久持有，不再触发卖出 | R8 已卖满50%，剩余1765份永久持有，不再触发卖出 | R9 已卖满50%，剩余1774份永久持有，不再触发卖出 | R10 已卖满50%，剩余1766份永久持有，不再触发卖出 | R11 已卖满50%，剩余1352份永久持有，不再触发卖出 | R12 已卖满50%，剩余1326份永久持有，不再触发卖出 | R13 已卖满50%，剩余1103份永久持有，不再触发卖出 | R14 已投入5000元(超预算)，J=13.52，等J回落继续定投或等卖出信号 ｜ 依据20261204收盘周线（下次周线更新：本周最后一个交易日收盘后）",
       "signal_week_date": "20261204",
       "confirmation_rule": "exchange_week_close_v2",
       "sell_policy": "weekly_aggregate_next_open_v1",
@@ -616,19 +619,19 @@
       "positions": [
         {
           "round_id": 1,
-          "shares": 2124.8019,
-          "avg_cost": 1.1766,
+          "shares": 2117.938,
+          "avg_cost": 1.1804,
           "sell_stage": 3,
-          "j_peak": 35.51,
+          "j_peak": 31.76,
           "dca_active": true,
           "round_budget": 5000,
           "budget_remaining": 0.0,
           "total_invested": 5000.0,
-          "return_pct": 34.37,
+          "return_pct": 34.53,
           "action": "v6h_stage_3",
           "action_label": "R1 已卖50%·永久持有",
           "action_color": "#456faf",
-          "action_detail": "R1 已卖满50%，剩余2125份永久持有，不再触发卖出"
+          "action_detail": "R1 已卖满50%，剩余2118份永久持有，不再触发卖出"
         },
         {
           "round_id": 2,
@@ -844,12 +847,12 @@
       "weekly_j": 13.52,
       "weekly_k": 20.24,
       "weekly_d": 23.6,
-      "shares": 27556.6595,
-      "avg_cost": 1.3608,
-      "loss_pct": 47.19,
+      "shares": 27549.7957,
+      "avg_cost": 1.3612,
+      "loss_pct": 47.15,
       "total_invested": 70000.0,
-      "total_return": 19338.13,
-      "return_pct": 27.63,
+      "total_return": 19346.08,
+      "return_pct": 27.64,
       "trade_count": 82,
       "recent_trades": [
         {
@@ -899,7 +902,8 @@
       ],
       "previous_week_date": "20261127",
       "previous_weekly_j": 5.532144809715589,
-      "weekly_j_change": 7.986022788736278
+      "weekly_j_change": 7.986022788736278,
+      "decision_source": "live_execution_state"
     },
     {
       "name": "德国DAX",
@@ -1106,7 +1110,8 @@
       ],
       "previous_week_date": "20261127",
       "previous_weekly_j": 25.32625191975913,
-      "weekly_j_change": -5.776612030237807
+      "weekly_j_change": -5.776612030237807,
+      "decision_source": "live_execution_state"
     }
   ]
 }

@@ -1,5 +1,6 @@
 """Read-only email presentation. No strategy execution, state writes or ledger changes."""
 
+from collections import Counter
 from datetime import datetime, timedelta
 from html import escape
 import json
@@ -152,6 +153,11 @@ def enrich_valuation_summary(summary, root=Path('.')):
                     etf[key] = saved[key]
             if 'recent_trades' not in etf:
                 etf['recent_trades'] = saved.get('recent_trades', saved.get('trades', []))
+            if 'trades' in saved:
+                trades = saved['trades']
+                # Older state files retain only the last 12 trades.
+                if len(trades) >= len(etf['recent_trades']):
+                    etf['trades'] = trades
             if 'budget_remaining' not in etf:
                 state = saved.get('state', {})
                 if state.get('in_round'):
@@ -163,6 +169,56 @@ def enrich_valuation_summary(summary, root=Path('.')):
     return summary
 
 
+def _trade_event(strategy, etf, trade, scope):
+    action = trade.get('action')
+    if action not in ('BUY', 'SELL'):
+        return None
+    amount, shares, ratio = (number(trade.get(k)) for k in ('amount','shares','ratio'))
+    quantities = (amount,) if action == 'BUY' else (amount, shares, ratio)
+    if not any(v is not None and v > 0 for v in quantities):
+        return None
+    return dict(strategy=strategy,name=etf.get('name',''),ts_code=etf.get('ts_code',''),
+                date=date_key(trade.get('date')),action=action,amount=amount,shares=shares,ratio=ratio,
+                round=trade.get('round',trade.get('level')),reason=trade.get('reason',''),scope=scope)
+
+
+def _valuation_trades(etf, records):
+    trades = list(records or [])
+    today_action = etf.get('today_action')
+    # today_action is a projection of the last full trade (without shares).
+    if today_action and not any(
+            date_key(t.get('date')) == date_key(today_action.get('date'))
+            and t.get('action') == today_action.get('action')
+            and number(t.get('amount')) == number(today_action.get('amount'))
+            and t.get('reason', '') == today_action.get('reason', '') for t in trades):
+        trades.append(today_action)
+    return trades
+
+
+def collect_valuation_reminders(valuation, sent, as_of=None):
+    """Return unsent confirmed trades, including those recovered after their trade date."""
+    stamp = report_time(as_of)
+    today = stamp.strftime('%Y%m%d')
+    reminders = {}
+    counts = Counter()
+    for etf in (valuation or {}).get('pool', []):
+        source_date = date_key(etf.get('last_date'))
+        for trade in _valuation_trades(etf, etf.get('trades', etf.get('recent_trades'))):
+            day = date_key(trade.get('date'))
+            if not day or day > min(today, source_date) or (day == today and stamp.hour < 15):
+                continue
+            event = _trade_event('估值定投', etf, trade, 'catch_up' if day < today else 'latest')
+            if event is None:
+                continue
+            # A single close can cross several 4% steps. Repricing a step must not resend it.
+            key = f"{etf.get('ts_code') or etf['name']}:{day}:{event['action']}"
+            counts[key] += 1
+            reminder_id = f'{key}:{counts[key]}'
+            if reminder_id not in sent:
+                reminders[reminder_id] = event
+    return reminders
+
+
 def collect_events(summary, sentiment, valuation, latest_date, as_of=None, *, include_week_history=False):
     """Read reminder records, optionally including daily strategies' week history."""
     stamp = report_time(as_of)
@@ -172,18 +228,13 @@ def collect_events(summary, sentiment, valuation, latest_date, as_of=None, *, in
     events = []
     def add(strategy, etf, trade, scope):
         date = date_key(trade.get('date'))
-        if not start <= date <= cutoff or trade.get('action') not in ('BUY','SELL'):
+        if not start <= date <= cutoff:
             return
         if date == today and stamp.hour < 15:
             return
-        amount, shares, ratio = (number(trade.get(k)) for k in ('amount','shares','ratio'))
-        if trade['action']=='BUY' and (amount is None or amount<=0):
-            return
-        if trade['action']=='SELL' and not any(v is not None and v>0 for v in (amount,shares,ratio)):
-            return
-        events.append(dict(strategy=strategy,name=etf.get('name',''),ts_code=etf.get('ts_code',''),
-                           date=date,action=trade['action'],amount=amount,shares=shares,ratio=ratio,
-                           round=trade.get('round',trade.get('level')),reason=trade.get('reason',''),scope=scope))
+        event = _trade_event(strategy, etf, trade, scope)
+        if event is not None:
+            events.append(event)
     for etf in (summary or {}).get('etf_list',[]):
         for trade in etf.get('recent_trades',[]):
             # Weekly purchase reminders keep their Friday/Sunday schedule.
@@ -202,17 +253,8 @@ def collect_events(summary, sentiment, valuation, latest_date, as_of=None, *, in
                 add('情绪反弹',dict(name='中证2000',ts_code='563300.SH'),trade,'latest')
     for etf in (valuation or {}).get('pool',[]):
         source_date = date_key(etf.get('last_date'))
-        trades = list(etf.get('recent_trades') or []) if include_week_history else []
-        today_action = etf.get('today_action')
-        # today_action is a projection of the last full trade (without shares).
-        # Prefer the full record so the projection cannot create a second signal.
-        if today_action and not any(
-                date_key(t.get('date')) == date_key(today_action.get('date'))
-                and t.get('action') == today_action.get('action')
-                and number(t.get('amount')) == number(today_action.get('amount'))
-                and t.get('reason', '') == today_action.get('reason', '') for t in trades):
-            trades.append(today_action)
-        for trade in trades:
+        records = etf.get('recent_trades') if include_week_history else []
+        for trade in _valuation_trades(etf, records):
             trade_date = date_key(trade.get('date'))
             if (include_week_history and trade_date <= source_date) or trade_date == cutoff == source_date:
                 add('估值定投',etf,trade,'latest')
@@ -353,6 +395,8 @@ def render_actions(events, note='', empty_text='本次无新增操作'):
             execution = e.get('execution_date')
             execution_note = (f'{execution}（下一交易日）开盘' if execution else '下一交易日开盘')
             pending_note=(_badge('策略待执行建议')+small(execution_note+'；已操作请勿重复。')) if e.get('pending') else ''
+            if e.get('scope') == 'catch_up':
+                pending_note = _badge('补发信号')
             body += (f'<div data-trade-action="{action}" style="margin:10px 0;padding:14px;'
                      f'border:1px solid {"#efdcd5" if action == "SELL" else "#dce5f5"};border-left:3px solid {color};'
                      f'border-radius:10px;background:{background};overflow-wrap:anywhere">'

@@ -242,7 +242,7 @@ def advance(etf: dict, start_date: str, end_date: str, budget: float,
         'total_profit': round(total_assets - budget, 2),
         'n_trades': r['n_trades'],
         'n_rounds': r['n_rounds'],
-        'trades': r['trades'][-12:],
+        'trades': r['trades'],
         'rounds_detail': r['rounds_detail'][-6:],
         'state': st,
         'chart': chart_record,
@@ -396,7 +396,7 @@ def generate_strategy_html(results, summary, out_path, args):
         trs = ''.join(
             f"<tr><td>{t['date']}</td><td style='color:{'#c0392b' if t['action'] == 'BUY' else '#27ae60'}'>"
             f"{t['action']}</td><td>{t['price']}</td><td>{t['amount']:,.0f}</td><td style='text-align:left'>{t['reason']}</td></tr>"
-            for t in reversed(r['trades']))
+            for t in reversed(r['trades'][-12:]))
         trades_html += (f"<h3>{r['name']}（{r['ts_code']}）最近交易</h3>"
                         f"<table><tr><th>日期</th><th>方向</th><th>价格</th><th>金额</th><th>依据</th></tr>{trs}</table>")
 

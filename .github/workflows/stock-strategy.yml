@@ -10,6 +10,10 @@ on:
     - cron: '0 10 * * 0'
   workflow_dispatch:  # 允许手动触发
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: write
   pages: write
@@ -28,6 +32,7 @@ jobs:
       uses: actions/checkout@v4
       with:
         token: ${{ secrets.GITHUB_TOKEN }}
+        ref: ${{ github.ref }}
 
     - name: 获取当前日期
       id: date
@@ -67,6 +72,10 @@ jobs:
         # 验证 pyarrow 安装
         python -c "import pyarrow; print(f'pyarrow version: {pyarrow.__version__}')"
 
+    - name: 初始化估值定投提醒记录
+      id: valuation_reminders_init
+      run: python generate_email_report.py --init-valuation-reminders
+
     - name: 运行全部股票策略
       env:
         TUSHARE_TOKEN: ${{ secrets.TUSHARE_TOKEN }}
@@ -90,6 +99,7 @@ jobs:
         python weekly_dca_strategy.py --target config --amount 1000 --years 5
 
     - name: 运行4%定投策略（估值门版）
+      if: ${{ !cancelled() && steps.valuation_reminders_init.outcome == 'success' }}
       env:
         TUSHARE_TOKEN: ${{ secrets.TUSHARE_TOKEN }}
       run: |
@@ -97,7 +107,7 @@ jobs:
         echo "开始执行4%定投策略（4%台阶+PE分位门）"
         echo "日期: ${{ steps.date.outputs.today }}"
         echo "========================================"
-        python dca_4pct_strategy.py
+        python dca_4pct_strategy.py --refresh
 
     - name: 生成多指标趋势汇总
       run: python generate_multi_indicator_trend_html.py
@@ -119,12 +129,14 @@ jobs:
         node scripts/validate_site_js.cjs
 
     - name: 生成邮件报告
+      id: email_report
       run: |
         python generate_email_report.py \
           --status "${{ job.status }}" \
           --repo "${{ github.repository }}" \
           --ref "${{ github.ref }}" \
-          --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+          --valuation-reminder-batch "$RUNNER_TEMP/valuation-reminder-batch.json"
       if: always()
 
     - name: 上传邮件报告
@@ -140,6 +152,7 @@ jobs:
         git config --local user.email "github-actions[bot]@users.noreply.github.com"
         git config --local user.name "github-actions[bot]"
         git add html/ reports.json index.html assets/ strategy_state.json c154_result_*.csv etf_config.json
+        git add valuation_reminder_state.json
         git add dca_state_4pct_*.json 2>/dev/null || true
         git add dca_state_*.json 2>/dev/null || true
         git add c432_result_*.csv 2>/dev/null || true
@@ -165,8 +178,9 @@ jobs:
         retention-days: 30  # 保留30天
 
     - name: 发送邮件通知
+      id: send_mail
       uses: dawidd6/action-send-mail@v3
-      if: always()  # 无论成功失败都通知
+      if: ${{ always() && steps.email_report.outcome == 'success' }}
       continue-on-error: true  # 邮件发送失败不影响策略运行状态
       with:
         server_address: smtp.qq.com
@@ -178,3 +192,17 @@ jobs:
         to: ${{ secrets.EMAIL_RECIPIENTS }}
         from: GitHub Actions <${{ secrets.EMAIL_USERNAME }}>
         html_body: file://email_report.html
+
+    - name: 登记已发送的估值定投提醒
+      if: ${{ !cancelled() && steps.send_mail.outcome == 'success' }}
+      run: |
+        python generate_email_report.py --record-valuation-reminders "$RUNNER_TEMP/valuation-reminder-batch.json"
+        if [ -f valuation_reminder_state.json ]; then
+          git add valuation_reminder_state.json
+        fi
+        if ! git diff --cached --quiet -- valuation_reminder_state.json; then
+          git -c user.name='github-actions[bot]' -c user.email='github-actions[bot]@users.noreply.github.com' \
+            commit --only -m 'Record sent valuation reminders' -- valuation_reminder_state.json
+          git pull --rebase --autostash origin "$GITHUB_REF"
+          git push origin "HEAD:$GITHUB_REF"
+        fi

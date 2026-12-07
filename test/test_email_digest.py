@@ -540,6 +540,61 @@ def test_full_digest_has_one_reminder_and_compact_holdings(monkeypatch,tmp_path)
     assert '本次无新增操作' in monday
 
 
+def test_daily_valuation_mail_catches_up_and_records_only_sent_batches(monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(mail, 'load_reports_json', lambda: {'latestDate': '20261119'})
+    monkeypatch.setattr(mail, 'load_multi_indicator_hints', lambda: [])
+    baseline = trade('20261030', amount=2000)
+    etf = dict(name='中证1000', ts_code='512100.SH', last_date='20261119', recent_trades=[], today_action=None)
+    monkeypatch.setattr(mail, 'load_4pct_summary', lambda: {'pool': [dict(etf)]})
+    state_path = tmp_path / 'dca_state_4pct_中证1000.json'
+    state_path.write_text(json.dumps({**etf, 'trades': [baseline]}))
+    reminder_state = tmp_path / 'valuation_reminder_state.json'
+    batch_path = tmp_path / 'batch.json'
+
+    def run(*args, when='2026-11-24 20:00'):
+        monkeypatch.setattr(sys, 'argv', ['generate_email_report.py', '--as-of', when, *args])
+        mail.main()
+
+    run('--init-valuation-reminders')
+    initialized = ['512100.SH:20261030:BUY:1']
+    assert json.loads(reminder_state.read_text()) == initialized
+
+    additions = [trade('20261120', amount=2000, shares=800),
+                 {**trade('20261120', amount=2000, shares=800), 'reason': '跨第二档'},
+                 trade('20261124', 'SELL', 6300, shares=2400)]
+    etf.update(last_date='20261124', recent_trades=additions,
+               today_action={k: additions[-1][k] for k in ('date', 'action', 'amount', 'reason')})
+    state_path.write_text(json.dumps({**etf, 'trades': [baseline, *additions]}))
+    run('--init-valuation-reminders')
+
+    run('--valuation-reminder-batch', str(batch_path), when='2026-11-24 14:59')
+    assert json.loads(batch_path.read_text()) == ['512100.SH:20261120:BUY:1', '512100.SH:20261120:BUY:2']
+
+    run('--valuation-reminder-batch', str(batch_path))
+    batch = json.loads(batch_path.read_text())
+    assert batch == ['512100.SH:20261120:BUY:1', '512100.SH:20261120:BUY:2', '512100.SH:20261124:SELL:1']
+    current = (tmp_path / 'email_report.html').read_text().split('</section>', 1)[0]
+    assert current.count('data-trade-action="BUY"') == 2
+    assert current.count('data-trade-action="SELL"') == 1
+    assert current.count('补发信号</span>') == 2
+    assert '记录日 20261120' in current and '20261030' not in current
+    assert json.loads(reminder_state.read_text()) == initialized
+
+    run('--valuation-reminder-batch', str(batch_path))
+    assert json.loads(batch_path.read_text()) == batch
+    run('--record-valuation-reminders', str(batch_path))
+    assert json.loads(reminder_state.read_text()) == initialized + batch
+
+    # A later replay may revise prices or amounts without producing a new signal.
+    additions[0]['shares'] += 1
+    state_path.write_text(json.dumps({**etf, 'trades': [baseline, *additions]}))
+    run('--valuation-reminder-batch', str(batch_path), when='2026-11-27 20:00')
+    assert json.loads(batch_path.read_text()) == []
+    current = (tmp_path / 'email_report.html').read_text().split('</section>', 1)[0]
+    assert '本次无新增操作' in current
+
+
 def test_market_archive_parser_never_uses_newer_reference_day(tmp_path):
     path=tmp_path/'html/20261030';path.mkdir(parents=True)
     (path/'first_j13_step_daily_count.html').write_text('xAxis:{data:["2026-10-29","2026-10-30","2026-11-02"]},series:[{data:[10,20,999]}]')

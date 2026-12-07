@@ -22,8 +22,10 @@ import json
 import os
 import glob
 import logging
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+VALUATION_REMINDER_STATE = Path('valuation_reminder_state.json')
 
 
 def load_reports_json():
@@ -525,7 +527,7 @@ def generate_backtest_c_section(start_date: str, end_date: str):
         return ""
 
 
-def generate_email_report(status="success", repo="", ref="", run_url="", as_of=None):
+def generate_email_report(status="success", repo="", ref="", run_url="", as_of=None, *, daily_valuation=None):
     """Render a read-only digest; as_of controls notification windows, not strategy runs."""
     from email_digest import (report_time, date_key, enrich_archived_summary, enrich_valuation_summary, load_market_context,
                               collect_events, collect_portfolio_actions, collect_weekly_sell_actions,
@@ -544,7 +546,10 @@ def generate_email_report(status="success", repo="", ref="", run_url="", as_of=N
     signal_date = min(latest_date, stamp.strftime('%Y%m%d'))
     current_events = (collect_portfolio_actions(summary,latest_date,stamp)
                       + collect_weekly_sell_actions(summary,latest_date,stamp)
-                      + [e for e in events if e['date'] == signal_date])
+                      + [e for e in events if e['date'] == signal_date
+                         and (daily_valuation is None or e['strategy'] != '估值定投')])
+    if daily_valuation is not None:
+        current_events.extend(daily_valuation.values())
     status_text = {'success':'运行成功','failure':'运行失败','cancelled':'运行取消'}.get(status,status)
     status_background, status_color = {
         'success': ('#e2ebfb', '#456faf'),
@@ -570,6 +575,8 @@ def generate_email_report(status="success", repo="", ref="", run_url="", as_of=N
     action_title = '本次操作' + (f'（{len(current_events)}项）' if current_events else '')
     signal_label = f'{signal_date[:4]}-{signal_date[4:6]}-{signal_date[6:8]}' if signal_date else '暂无数据'
     current_note = f'最新已收盘数据日 {signal_label} 的操作信号。'
+    if daily_valuation:
+        current_note = f'主策略报告数据日 {signal_label}。'
     if stamp.weekday() == 6:
         week_start = (stamp - timedelta(days=stamp.weekday())).strftime('%Y%m%d')
         if signal_date >= week_start:
@@ -579,6 +586,8 @@ def generate_email_report(status="success", repo="", ref="", run_url="", as_of=N
         else:
             current_note = f'最新数据日 {signal_label}；尚无本周新数据。'
     current_note += ' 周线卖出：本周最后交易日收盘确认，跨档合并，下一交易日开盘执行；成交按执行日提醒。周线买入周五提醒、周日复核。'
+    if daily_valuation:
+        current_note += ' 估值定投按 ETF 收盘数据每日检查，提醒卡片标注原记录日。'
     body = section(action_title, render_actions(current_events, current_note), highlighted=True)
     body += section('周线定投', holdings)
     body += section('市场情绪与持仓', render_market(context)+sentiment)
@@ -614,7 +623,13 @@ def generate_email_report(status="success", repo="", ref="", run_url="", as_of=N
 </div></body></html>'''
 
 
+def _write_reminder_ids(path, reminder_ids):
+    path.write_text(json.dumps(sorted(reminder_ids), ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+
 def main():
+    from email_digest import collect_valuation_reminders, enrich_valuation_summary, report_time
+
     parser = argparse.ArgumentParser(description="生成邮件通知报告")
     parser.add_argument("--status", type=str, default="success",
                         help="执行状态: success/failure/cancelled")
@@ -625,19 +640,51 @@ def main():
     parser.add_argument("--run-url", type=str, default="",
                         help="Action Run URL")
     parser.add_argument("--as-of", help="邮件生成时点（ISO时间；无时区按北京时间），用于复现提醒窗口")
+    reminder_mode = parser.add_mutually_exclusive_group()
+    reminder_mode.add_argument('--init-valuation-reminders', action='store_true', help='以当前策略记录为提醒起点')
+    reminder_mode.add_argument('--valuation-reminder-batch', type=Path, help='导出本封邮件包含的估值提醒编号')
+    reminder_mode.add_argument('--record-valuation-reminders', type=Path, help='登记已发送的估值提醒编号')
     args = parser.parse_args()
+
+    stamp = report_time(args.as_of)
+    reminder_state = VALUATION_REMINDER_STATE
+    state_exists = reminder_state.is_file()
+    sent = set()
+    if state_exists and (args.record_valuation_reminders or args.valuation_reminder_batch):
+        sent = set(json.loads(reminder_state.read_text(encoding='utf-8')))
+
+    if args.init_valuation_reminders:
+        if not state_exists:
+            valuation = enrich_valuation_summary(load_4pct_summary() or {})
+            _write_reminder_ids(reminder_state, collect_valuation_reminders(valuation, sent, stamp))
+        return
+
+    if args.record_valuation_reminders:
+        batch = set(json.loads(args.record_valuation_reminders.read_text(encoding='utf-8')))
+        if batch - sent:
+            _write_reminder_ids(reminder_state, sent | batch)
+        return
+
+    daily_valuation = None
+    if args.valuation_reminder_batch:
+        valuation = enrich_valuation_summary(load_4pct_summary() or {})
+        daily_valuation = collect_valuation_reminders(valuation, sent, stamp) if state_exists else {}
 
     html = generate_email_report(
         status=args.status,
         repo=args.repo,
         ref=args.ref,
         run_url=args.run_url,
-        as_of=args.as_of,
+        as_of=stamp,
+        daily_valuation=daily_valuation,
     )
 
     output_path = "email_report.html"
     with open(output_path, "w", encoding="utf-8") as f:
         f.write(html)
+
+    if args.valuation_reminder_batch:
+        _write_reminder_ids(args.valuation_reminder_batch, daily_valuation)
 
     print(f"邮件报告已生成: {output_path}")
 

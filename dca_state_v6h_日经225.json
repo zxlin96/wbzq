@@ -1,17 +1,17 @@
 {
   "next_round_id": 15,
-  "total_sell_amount": 34160.11101795947,
+  "total_sell_amount": 34163.41881899791,
   "trades": [
     {
-      "date": "20211208",
+      "date": "20211209",
       "action": "BUY",
-      "price": 1.195,
+      "price": 1.187,
       "amount": 1000.0,
-      "shares": 836.8201,
+      "shares": 842.46,
       "round": 1,
       "reason": "周线J=9.92, 金额=1000",
-      "total_shares": 836.8201,
-      "avg_cost": 1.195
+      "total_shares": 842.46,
+      "avg_cost": 1.187
     },
     {
       "date": "20211210",
@@ -21,19 +21,19 @@
       "shares": 3392.7057,
       "round": 1,
       "reason": "J回升=22.38, 剩余预算投入=4000",
-      "total_shares": 4229.5258,
-      "avg_cost": 1.1822
+      "total_shares": 4235.1657,
+      "avg_cost": 1.1806
     },
     {
       "date": "20211220",
       "action": "SELL",
       "price": 1.173,
-      "amount": 2480.62,
-      "shares": 2114.7629,
+      "amount": 2483.92,
+      "shares": 2117.5828,
       "round": 1,
       "reason": "R1 周线统一减仓（信号20211217，累计卖出目标50.00%）：V4止损：收盘跌破多空线且创新低；收盘(1.1820)<中期线(1.1862)；收盘(1.1820)<多空线(1.2007)",
-      "total_shares": 2114.7629,
-      "profit": -19.38,
+      "total_shares": 2117.5828,
+      "profit": -16.08,
       "signal_date": "20211217",
       "execution": "next_session_open",
       "target_stage": 3,
@@ -1016,12 +1016,12 @@
   "positions": [
     {
       "round_id": 1,
-      "shares": 2114.7628832320133,
+      "shares": 2117.582832966409,
       "total_cost": 2500.0,
       "total_invested": 5000.0,
-      "total_sell_amount": 2480.616862031152,
+      "total_sell_amount": 2483.924663069598,
       "dca_active": true,
-      "j_peak": 31.763885197783395,
+      "j_peak": 31.76388530586,
       "pullback_sold": false,
       "sell_stage": 3,
       "waiting_golden": false,
@@ -1037,15 +1037,15 @@
       "j_high_done": true,
       "trades": [
         {
-          "date": "20211208",
+          "date": "20211209",
           "action": "BUY",
-          "price": 1.195,
+          "price": 1.187,
           "amount": 1000.0,
-          "shares": 836.8201,
+          "shares": 842.46,
           "round": 1,
           "reason": "周线J=9.92, 金额=1000",
-          "total_shares": 836.8201,
-          "avg_cost": 1.195
+          "total_shares": 842.46,
+          "avg_cost": 1.187
         },
         {
           "date": "20211210",
@@ -1055,19 +1055,19 @@
           "shares": 3392.7057,
           "round": 1,
           "reason": "J回升=22.38, 剩余预算投入=4000",
-          "total_shares": 4229.5258,
-          "avg_cost": 1.1822
+          "total_shares": 4235.1657,
+          "avg_cost": 1.1806
         },
         {
           "date": "20211220",
           "action": "SELL",
           "price": 1.173,
-          "amount": 2480.62,
-          "shares": 2114.7629,
+          "amount": 2483.92,
+          "shares": 2117.5828,
           "round": 1,
           "reason": "R1 周线统一减仓（信号20211217，累计卖出目标50.00%）：V4止损：收盘跌破多空线且创新低；收盘(1.1820)<中期线(1.1862)；收盘(1.1820)<多空线(1.2007)",
-          "total_shares": 2114.7629,
-          "profit": -19.38,
+          "total_shares": 2117.5828,
+          "profit": -16.08,
           "signal_date": "20211217",
           "execution": "next_session_open",
           "target_stage": 3,
@@ -1075,10 +1075,10 @@
         }
       ],
       "week_invested": [
-        "20211208",
+        "20211209",
         "20211210"
       ],
-      "base_shares": 4229.525766464027,
+      "base_shares": 4235.165665932818,
       "pending_sell": null
     },
     {
@@ -1088,7 +1088,7 @@
       "total_invested": 5000.0,
       "total_sell_amount": 2328.1560454221685,
       "dca_active": true,
-      "j_peak": 48.70598473931741,
+      "j_peak": 48.70598474273842,
       "pullback_sold": false,
       "sell_stage": 3,
       "waiting_golden": false,
@@ -1164,10 +1164,10 @@
         }
       ],
       "week_invested": [
-        "20220128",
-        "20220121",
         "20220211",
-        "20220114"
+        "20220114",
+        "20220121",
+        "20220128"
       ],
       "base_shares": 4460.06905253289,
       "pending_sell": null
@@ -1179,7 +1179,7 @@
       "total_invested": 5000.0,
       "total_sell_amount": 2630.397065560023,
       "dca_active": true,
-      "j_peak": 101.97899275725112,
+      "j_peak": 101.97899275725158,
       "pullback_sold": false,
       "sell_stage": 3,
       "waiting_golden": false,
@@ -1281,11 +1281,11 @@
         }
       ],
       "week_invested": [
+        "20220701",
         "20220715",
-        "20220624",
         "20220708",
-        "20220722",
-        "20220701"
+        "20220624",
+        "20220722"
       ],
       "base_shares": 5074.7210268039025,
       "pending_sell": null
@@ -1415,8 +1415,8 @@
       ],
       "week_invested": [
         "20221021",
-        "20220923",
         "20221028",
+        "20220923",
         "20221014",
         "20220930"
       ],
@@ -1525,8 +1525,8 @@
         }
       ],
       "week_invested": [
-        "20230106",
         "20230120",
+        "20230106",
         "20230113"
       ],
       "base_shares": 4816.074366489032,
@@ -1615,10 +1615,10 @@
         }
       ],
       "week_invested": [
-        "20230818",
-        "20230901",
         "20230811",
-        "20230825"
+        "20230825",
+        "20230901",
+        "20230818"
       ],
       "base_shares": 4121.87147459875,
       "pending_sell": null
@@ -1725,8 +1725,8 @@
         }
       ],
       "week_invested": [
-        "20231103",
         "20231020",
+        "20231103",
         "20231027"
       ],
       "base_shares": 4242.851235710351,
@@ -1826,11 +1826,11 @@
         }
       ],
       "week_invested": [
-        "20240419",
         "20240430",
-        "20240426",
+        "20240419",
         "20240517",
-        "20240510"
+        "20240510",
+        "20240426"
       ],
       "base_shares": 3529.7336717219905,
       "pending_sell": null
@@ -2027,10 +2027,10 @@
       ],
       "week_invested": [
         "20250321",
-        "20250328",
-        "20250314",
+        "20250307",
         "20250228",
-        "20250307"
+        "20250314",
+        "20250328"
       ],
       "base_shares": 3532.153192270927,
       "pending_sell": null
@@ -2148,10 +2148,10 @@
         }
       ],
       "week_invested": [
-        "20260116",
+        "20251226",
         "20260109",
         "20251231",
-        "20251226"
+        "20260116"
       ],
       "base_shares": 2704.847184904438,
       "pending_sell": null
@@ -2269,10 +2269,10 @@
         }
       ],
       "week_invested": [
-        "20260403",
+        "20260320",
         "20260410",
-        "20260327",
-        "20260320"
+        "20260403",
+        "20260327"
       ],
       "base_shares": 2652.793751279885,
       "pending_sell": null
@@ -2375,10 +2375,10 @@
         }
       ],
       "week_invested": [
-        "20260724",
         "20260731",
         "20260814",
-        "20260807"
+        "20260807",
+        "20260724"
       ],
       "base_shares": 2205.4291211897525,
       "pending_sell": null

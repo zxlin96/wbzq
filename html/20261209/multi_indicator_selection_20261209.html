@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多指标联合选股 - 20261209</title>
+    <link rel="stylesheet" href="../../assets/tailwind.css">
+    <style>
+        body { font-family: Inter, sans-serif; }
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); }
+        .modal-content { background: #fff; margin: 2% auto; width: 92%; max-width: 1100px; border-radius: 12px; max-height: 90vh; overflow-y: auto; }
+        .close { float: right; font-size: 28px; cursor: pointer; padding: 8px 16px; }
+        .chart-container { width: 100%; height: 400px; }
+    </style>
+<meta name="report-stock-count" content="12">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body data-static-version="3" data-echarts-src="../../assets/vendor/echarts-5.5.0.min.js" data-chart-base="multi_indicator_selection_20261209.data/" class="bg-gray-50 min-h-screen">
+<nav class="site-nav" aria-label="页面导航"><a href="../../index.html">← 返回首页</a></nav>
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <!-- 标题 -->
+        <div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+            <h1 class="text-2xl font-bold text-blue-600">多指标联合选股</h1>
+            <p class="text-gray-500 mt-1">日期: 20261209 | 条件: KDJ-J&lt;13 &amp; MACD-DIF&gt;0 &amp; 非ST &amp; 收盘&gt;MA60 &amp; 涨跌幅∈(-3%,3%) &amp; 成交额前60% &amp; 市值&gt;50亿 &amp; 振幅&lt;7% | 共 12 只</p>
+        </div>
+
+        <!-- 漏斗统计 -->
+        <div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+            <h2 class="text-lg font-semibold mb-3">漏斗统计</h2>
+            <div class="flex items-center gap-2"><span class="text-gray-600 min-w-[120px]">全市场</span><div class="flex-1 bg-gray-200 rounded-full h-2"><div class="bg-blue-500 rounded-full h-2" style="width:100.0%"></div></div><span class="font-semibold min-w-[40px] text-right">5580</span></div><div class="flex items-center gap-2"><span class="text-gray-600 min-w-[120px]">+KDJ-J&lt;13</span><div class="flex-1 bg-gray-200 rounded-full h-2"><div class="bg-blue-500 rounded-full h-2" style="width:6.684587813620071%"></div></div><span class="font-semibold min-w-[40px] text-right">373</span></div><div class="flex items-center gap-2"><span class="text-gray-600 min-w-[120px]">+MACD-DIF&gt;0</span><div class="flex-1 bg-gray-200 rounded-full h-2"><div class="bg-blue-500 rounded-full h-2" style="width:1.5412186379928317%"></div></div><span class="font-semibold min-w-[40px] text-right">86</span></div><div class="flex items-center gap-2"><span class="text-gray-600 min-w-[120px]">+非ST</span><div class="flex-1 bg-gray-200 rounded-full h-2"><div class="bg-blue-500 rounded-full h-2" style="width:1.4157706093189963%"></div></div><span class="font-semibold min-w-[40px] text-right">79</span></div><div class="flex items-center gap-2"><span class="text-gray-600 min-w-[120px]">+收盘&gt;MA60</span><div class="flex-1 bg-gray-200 rounded-full h-2"><div class="bg-blue-500 rounded-full h-2" style="width:0.7526881720430108%"></div></div><span class="font-semibold min-w-[40px] text-right">42</span></div><div class="flex items-center gap-2"><span class="text-gray-600 min-w-[120px]">+涨跌幅&lt;上限</span><div class="flex-1 bg-gray-200 rounded-full h-2"><div class="bg-blue-500 rounded-full h-2" style="width:0.7526881720430108%"></div></div><span class="font-semibold min-w-[40px] text-right">42</span></div><div class="flex items-center gap-2"><span class="text-gray-600 min-w-[120px]">+涨跌幅&gt;下限</span><div class="flex-1 bg-gray-200 rounded-full h-2"><div class="bg-blue-500 rounded-full h-2" style="width:0.4121863799283154%"></div></div><span class="font-semibold min-w-[40px] text-right">23</span></div><div class="flex items-center gap-2"><span class="text-gray-600 min-w-[120px]">+成交额前60%</span><div class="flex-1 bg-gray-200 rounded-full h-2"><div class="bg-blue-500 rounded-full h-2" style="width:0.3225806451612903%"></div></div><span class="font-semibold min-w-[40px] text-right">18</span></div><div class="flex items-center gap-2"><span class="text-gray-600 min-w-[120px]">+市值&gt;下限</span><div class="flex-1 bg-gray-200 rounded-full h-2"><div class="bg-blue-500 rounded-full h-2" style="width:0.21505376344086022%"></div></div><span class="font-semibold min-w-[40px] text-right">12</span></div><div class="flex items-center gap-2"><span class="text-gray-600 min-w-[120px]">+振幅&lt;上限</span><div class="flex-1 bg-gray-200 rounded-full h-2"><div class="bg-blue-500 rounded-full h-2" style="width:0.21505376344086022%"></div></div><span class="font-semibold min-w-[40px] text-right">12</span></div><div class="flex items-center gap-2"><span class="text-gray-600 min-w-[120px]">最终</span><div class="flex-1 bg-gray-200 rounded-full h-2"><div class="bg-blue-500 rounded-full h-2" style="width:0.21505376344086022%"></div></div><span class="font-semibold min-w-[40px] text-right">12</span></div>
+        </div>
+
+        <!-- 行业分布 -->
+        <div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+            <h2 class="text-lg font-semibold mb-3">行业分布</h2>
+            <div class="flex items-center gap-2"><span class="text-gray-600 min-w-[100px]">银行</span><div class="flex-1 bg-gray-200 rounded-full h-2"><div class="bg-indigo-500 rounded-full h-2" style="width:100.0%"></div></div><span class="font-semibold min-w-[30px] text-right">4</span></div><div class="flex items-center gap-2"><span class="text-gray-600 min-w-[100px]">机床制造</span><div class="flex-1 bg-gray-200 rounded-full h-2"><div class="bg-indigo-500 rounded-full h-2" style="width:25.0%"></div></div><span class="font-semibold min-w-[30px] text-right">1</span></div><div class="flex items-center gap-2"><span class="text-gray-600 min-w-[100px]">机械基件</span><div class="flex-1 bg-gray-200 rounded-full h-2"><div class="bg-indigo-500 rounded-full h-2" style="width:25.0%"></div></div><span class="font-semibold min-w-[30px] text-right">1</span></div><div class="flex items-center gap-2"><span class="text-gray-600 min-w-[100px]">元器件</span><div class="flex-1 bg-gray-200 rounded-full h-2"><div class="bg-indigo-500 rounded-full h-2" style="width:25.0%"></div></div><span class="font-semibold min-w-[30px] text-right">1</span></div><div class="flex items-center gap-2"><span class="text-gray-600 min-w-[100px]">新型电力</span><div class="flex-1 bg-gray-200 rounded-full h-2"><div class="bg-indigo-500 rounded-full h-2" style="width:25.0%"></div></div><span class="font-semibold min-w-[30px] text-right">1</span></div><div class="flex items-center gap-2"><span class="text-gray-600 min-w-[100px]">汽车配件</span><div class="flex-1 bg-gray-200 rounded-full h-2"><div class="bg-indigo-500 rounded-full h-2" style="width:25.0%"></div></div><span class="font-semibold min-w-[30px] text-right">1</span></div><div class="flex items-center gap-2"><span class="text-gray-600 min-w-[100px]">水力发电</span><div class="flex-1 bg-gray-200 rounded-full h-2"><div class="bg-indigo-500 rounded-full h-2" style="width:25.0%"></div></div><span class="font-semibold min-w-[30px] text-right">1</span></div><div class="flex items-center gap-2"><span class="text-gray-600 min-w-[100px]">汽车服务</span><div class="flex-1 bg-gray-200 rounded-full h-2"><div class="bg-indigo-500 rounded-full h-2" style="width:25.0%"></div></div><span class="font-semibold min-w-[30px] text-right">1</span></div><div class="flex items-center gap-2"><span class="text-gray-600 min-w-[100px]">塑料</span><div class="flex-1 bg-gray-200 rounded-full h-2"><div class="bg-indigo-500 rounded-full h-2" style="width:25.0%"></div></div><span class="font-semibold min-w-[30px] text-right">1</span></div>
+        </div>
+
+
+        <div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+            <h2 class="text-lg font-semibold mb-3 text-amber-600">超阈值行业提示</h2>
+            <p class="text-gray-500">暂无超阈值行业。</p>
+        </div>
+
+        <!-- 结果表格 -->
+        <div class="bg-white rounded-xl shadow-sm p-6 overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="bg-gray-100">
+                        <th class="px-3 py-2 text-left">代码</th>
+                        <th class="px-3 py-2 text-left">名称</th>
+                        <th class="px-3 py-2 text-left">行业</th>
+                        <th class="px-3 py-2 text-right">收盘价</th>
+                        <th class="px-3 py-2 text-right">MA60</th>
+                        <th class="px-3 py-2 text-right">KDJ-J</th>
+                        <th class="px-3 py-2 text-right">MACD-DIF</th>
+                        <th class="px-3 py-2 text-right">涨跌幅</th>
+                        <th class="px-3 py-2 text-right">成交额</th>
+                        <th class="px-3 py-2 text-right">总市值(亿)</th>
+                        <th class="px-3 py-2 text-right">振幅(%)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class="px-3 py-2 border-b"><a href="javascript:void(0)" onclick="openChart('000410.SZ')" class="text-blue-600 hover:underline">000410.SZ</a></td><td class="px-3 py-2 border-b">沈阳机床</td><td class="px-3 py-2 border-b">机床制造</td><td class="px-3 py-2 border-b">5.73</td><td class="px-3 py-2 border-b">5.42</td><td class="px-3 py-2 border-b">-8.01</td><td class="px-3 py-2 border-b">0.1408</td><td class="px-3 py-2 border-b">0.00%</td><td class="px-3 py-2 border-b">38万</td><td class="px-3 py-2 border-b">151.8</td><td class="px-3 py-2 border-b">0.00%</td></tr><tr><td class="px-3 py-2 border-b"><a href="javascript:void(0)" onclick="openChart('301261.SZ')" class="text-blue-600 hover:underline">301261.SZ</a></td><td class="px-3 py-2 border-b">恒工精密</td><td class="px-3 py-2 border-b">机械基件</td><td class="px-3 py-2 border-b">73.97</td><td class="px-3 py-2 border-b">61.23</td><td class="px-3 py-2 border-b">-6.39</td><td class="px-3 py-2 border-b">4.1900</td><td class="px-3 py-2 border-b">-1.84%</td><td class="px-3 py-2 border-b">28万</td><td class="px-3 py-2 border-b">78.1</td><td class="px-3 py-2 border-b">0.00%</td></tr><tr><td class="px-3 py-2 border-b"><a href="javascript:void(0)" onclick="openChart('600483.SH')" class="text-blue-600 hover:underline">600483.SH</a></td><td class="px-3 py-2 border-b">福能股份</td><td class="px-3 py-2 border-b">新型电力</td><td class="px-3 py-2 border-b">11.44</td><td class="px-3 py-2 border-b">11.11</td><td class="px-3 py-2 border-b">-5.64</td><td class="px-3 py-2 border-b">0.1671</td><td class="px-3 py-2 border-b">-1.29%</td><td class="px-3 py-2 border-b">17万</td><td class="px-3 py-2 border-b">318.0</td><td class="px-3 py-2 border-b">0.00%</td></tr><tr><td class="px-3 py-2 border-b"><a href="javascript:void(0)" onclick="openChart('688781.SH')" class="text-blue-600 hover:underline">688781.SH</a></td><td class="px-3 py-2 border-b">视涯科技</td><td class="px-3 py-2 border-b">元器件</td><td class="px-3 py-2 border-b">48.46</td><td class="px-3 py-2 border-b">45.61</td><td class="px-3 py-2 border-b">-4.46</td><td class="px-3 py-2 border-b">0.9983</td><td class="px-3 py-2 border-b">-2.89%</td><td class="px-3 py-2 border-b">11万</td><td class="px-3 py-2 border-b">484.6</td><td class="px-3 py-2 border-b">0.00%</td></tr><tr><td class="px-3 py-2 border-b"><a href="javascript:void(0)" onclick="openChart('300473.SZ')" class="text-blue-600 hover:underline">300473.SZ</a></td><td class="px-3 py-2 border-b">德尔股份</td><td class="px-3 py-2 border-b">汽车配件</td><td class="px-3 py-2 border-b">42.50</td><td class="px-3 py-2 border-b">40.66</td><td class="px-3 py-2 border-b">0.41</td><td class="px-3 py-2 border-b">0.4066</td><td class="px-3 py-2 border-b">-1.09%</td><td class="px-3 py-2 border-b">44万</td><td class="px-3 py-2 border-b">73.4</td><td class="px-3 py-2 border-b">0.00%</td></tr><tr><td class="px-3 py-2 border-b"><a href="javascript:void(0)" onclick="openChart('601288.SH')" class="text-blue-600 hover:underline">601288.SH</a></td><td class="px-3 py-2 border-b">农业银行</td><td class="px-3 py-2 border-b">银行</td><td class="px-3 py-2 border-b">7.39</td><td class="px-3 py-2 border-b">7.28</td><td class="px-3 py-2 border-b">1.17</td><td class="px-3 py-2 border-b">0.0509</td><td class="px-3 py-2 border-b">-1.07%</td><td class="px-3 py-2 border-b">282万</td><td class="px-3 py-2 border-b">25863.7</td><td class="px-3 py-2 border-b">0.00%</td></tr><tr><td class="px-3 py-2 border-b"><a href="javascript:void(0)" onclick="openChart('601939.SH')" class="text-blue-600 hover:underline">601939.SH</a></td><td class="px-3 py-2 border-b">建设银行</td><td class="px-3 py-2 border-b">银行</td><td class="px-3 py-2 border-b">11.85</td><td class="px-3 py-2 border-b">11.69</td><td class="px-3 py-2 border-b">3.31</td><td class="px-3 py-2 border-b">0.0685</td><td class="px-3 py-2 border-b">-1.58%</td><td class="px-3 py-2 border-b">184万</td><td class="px-3 py-2 border-b">30999.6</td><td class="px-3 py-2 border-b">0.00%</td></tr><tr><td class="px-3 py-2 border-b"><a href="javascript:void(0)" onclick="openChart('600900.SH')" class="text-blue-600 hover:underline">600900.SH</a></td><td class="px-3 py-2 border-b">长江电力</td><td class="px-3 py-2 border-b">水力发电</td><td class="px-3 py-2 border-b">30.40</td><td class="px-3 py-2 border-b">29.72</td><td class="px-3 py-2 border-b">4.18</td><td class="px-3 py-2 border-b">0.2438</td><td class="px-3 py-2 border-b">-0.33%</td><td class="px-3 py-2 border-b">361万</td><td class="px-3 py-2 border-b">7438.3</td><td class="px-3 py-2 border-b">0.00%</td></tr><tr><td class="px-3 py-2 border-b"><a href="javascript:void(0)" onclick="openChart('601965.SH')" class="text-blue-600 hover:underline">601965.SH</a></td><td class="px-3 py-2 border-b">中国汽研</td><td class="px-3 py-2 border-b">汽车服务</td><td class="px-3 py-2 border-b">14.40</td><td class="px-3 py-2 border-b">14.20</td><td class="px-3 py-2 border-b">7.73</td><td class="px-3 py-2 border-b">0.0654</td><td class="px-3 py-2 border-b">-0.35%</td><td class="px-3 py-2 border-b">13万</td><td class="px-3 py-2 border-b">144.4</td><td class="px-3 py-2 border-b">0.00%</td></tr><tr><td class="px-3 py-2 border-b"><a href="javascript:void(0)" onclick="openChart('601328.SH')" class="text-blue-600 hover:underline">601328.SH</a></td><td class="px-3 py-2 border-b">交通银行</td><td class="px-3 py-2 border-b">银行</td><td class="px-3 py-2 border-b">8.69</td><td class="px-3 py-2 border-b">8.27</td><td class="px-3 py-2 border-b">10.12</td><td class="px-3 py-2 border-b">0.1250</td><td class="px-3 py-2 border-b">-0.80%</td><td class="px-3 py-2 border-b">180万</td><td class="px-3 py-2 border-b">7678.8</td><td class="px-3 py-2 border-b">0.00%</td></tr><tr><td class="px-3 py-2 border-b"><a href="javascript:void(0)" onclick="openChart('601398.SH')" class="text-blue-600 hover:underline">601398.SH</a></td><td class="px-3 py-2 border-b">工商银行</td><td class="px-3 py-2 border-b">银行</td><td class="px-3 py-2 border-b">8.81</td><td class="px-3 py-2 border-b">8.54</td><td class="px-3 py-2 border-b">11.74</td><td class="px-3 py-2 border-b">0.0908</td><td class="px-3 py-2 border-b">-1.01%</td><td class="px-3 py-2 border-b">320万</td><td class="px-3 py-2 border-b">31399.4</td><td class="px-3 py-2 border-b">0.00%</td></tr><tr><td class="px-3 py-2 border-b"><a href="javascript:void(0)" onclick="openChart('605488.SH')" class="text-blue-600 hover:underline">605488.SH</a></td><td class="px-3 py-2 border-b">福莱新材</td><td class="px-3 py-2 border-b">塑料</td><td class="px-3 py-2 border-b">48.50</td><td class="px-3 py-2 border-b">40.44</td><td class="px-3 py-2 border-b">12.09</td><td class="px-3 py-2 border-b">1.3469</td><td class="px-3 py-2 border-b">-1.08%</td><td class="px-3 py-2 border-b">118万</td><td class="px-3 py-2 border-b">145.5</td><td class="px-3 py-2 border-b">0.00%</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 模态框 -->
+    <div id="chartModal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center p-4 border-b">
+                <h2 class="text-lg font-bold" id="modalTitle">股票图表</h2>
+                <button type="button" class="close" aria-label="关闭图表" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="modalBody" class="p-4">
+                <div id="detailTable" class="mb-4"></div>
+                <div id="klineChart" class="chart-container mb-4"></div>
+                <div id="volumeChart" class="chart-container mb-4" style="height: 150px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+    const detailsData = {"000410.SZ": "<tr><td class=\"font-medium\">KDJ-J</td><td>-8.01</td></tr><tr><td class=\"font-medium\">MACD-DIF</td><td>0.1408</td></tr><tr><td class=\"font-medium\">收盘价</td><td>5.73</td></tr><tr><td class=\"font-medium\">60日均线</td><td>5.42</td></tr><tr><td class=\"font-medium\">涨跌幅</td><td>0.00%</td></tr><tr><td class=\"font-medium\">成交额</td><td>382064</td></tr><tr><td class=\"font-medium\">总市值</td><td>151.8亿</td></tr><tr><td class=\"font-medium\">振幅</td><td>0.00%</td></tr>", "301261.SZ": "<tr><td class=\"font-medium\">KDJ-J</td><td>-6.39</td></tr><tr><td class=\"font-medium\">MACD-DIF</td><td>4.1900</td></tr><tr><td class=\"font-medium\">收盘价</td><td>73.97</td></tr><tr><td class=\"font-medium\">60日均线</td><td>61.23</td></tr><tr><td class=\"font-medium\">涨跌幅</td><td>-1.84%</td></tr><tr><td class=\"font-medium\">成交额</td><td>283685</td></tr><tr><td class=\"font-medium\">总市值</td><td>78.1亿</td></tr><tr><td class=\"font-medium\">振幅</td><td>0.00%</td></tr>", "600483.SH": "<tr><td class=\"font-medium\">KDJ-J</td><td>-5.64</td></tr><tr><td class=\"font-medium\">MACD-DIF</td><td>0.1671</td></tr><tr><td class=\"font-medium\">收盘价</td><td>11.44</td></tr><tr><td class=\"font-medium\">60日均线</td><td>11.11</td></tr><tr><td class=\"font-medium\">涨跌幅</td><td>-1.29%</td></tr><tr><td class=\"font-medium\">成交额</td><td>173981</td></tr><tr><td class=\"font-medium\">总市值</td><td>318.0亿</td></tr><tr><td class=\"font-medium\">振幅</td><td>0.00%</td></tr>", "688781.SH": "<tr><td class=\"font-medium\">KDJ-J</td><td>-4.46</td></tr><tr><td class=\"font-medium\">MACD-DIF</td><td>0.9983</td></tr><tr><td class=\"font-medium\">收盘价</td><td>48.46</td></tr><tr><td class=\"font-medium\">60日均线</td><td>45.61</td></tr><tr><td class=\"font-medium\">涨跌幅</td><td>-2.89%</td></tr><tr><td class=\"font-medium\">成交额</td><td>111790</td></tr><tr><td class=\"font-medium\">总市值</td><td>484.6亿</td></tr><tr><td class=\"font-medium\">振幅</td><td>0.00%</td></tr>", "300473.SZ": "<tr><td class=\"font-medium\">KDJ-J</td><td>0.41</td></tr><tr><td class=\"font-medium\">MACD-DIF</td><td>0.4066</td></tr><tr><td class=\"font-medium\">收盘价</td><td>42.50</td></tr><tr><td class=\"font-medium\">60日均线</td><td>40.66</td></tr><tr><td class=\"font-medium\">涨跌幅</td><td>-1.09%</td></tr><tr><td class=\"font-medium\">成交额</td><td>439102</td></tr><tr><td class=\"font-medium\">总市值</td><td>73.4亿</td></tr><tr><td class=\"font-medium\">振幅</td><td>0.00%</td></tr>", "601288.SH": "<tr><td class=\"font-medium\">KDJ-J</td><td>1.17</td></tr><tr><td class=\"font-medium\">MACD-DIF</td><td>0.0509</td></tr><tr><td class=\"font-medium\">收盘价</td><td>7.39</td></tr><tr><td class=\"font-medium\">60日均线</td><td>7.28</td></tr><tr><td class=\"font-medium\">涨跌幅</td><td>-1.07%</td></tr><tr><td class=\"font-medium\">成交额</td><td>2823514</td></tr><tr><td class=\"font-medium\">总市值</td><td>25863.7亿</td></tr><tr><td class=\"font-medium\">振幅</td><td>0.00%</td></tr>", "601939.SH": "<tr><td class=\"font-medium\">KDJ-J</td><td>3.31</td></tr><tr><td class=\"font-medium\">MACD-DIF</td><td>0.0685</td></tr><tr><td class=\"font-medium\">收盘价</td><td>11.85</td></tr><tr><td class=\"font-medium\">60日均线</td><td>11.69</td></tr><tr><td class=\"font-medium\">涨跌幅</td><td>-1.58%</td></tr><tr><td class=\"font-medium\">成交额</td><td>1841666</td></tr><tr><td class=\"font-medium\">总市值</td><td>30999.6亿</td></tr><tr><td class=\"font-medium\">振幅</td><td>0.00%</td></tr>", "600900.SH": "<tr><td class=\"font-medium\">KDJ-J</td><td>4.18</td></tr><tr><td class=\"font-medium\">MACD-DIF</td><td>0.2438</td></tr><tr><td class=\"font-medium\">收盘价</td><td>30.40</td></tr><tr><td class=\"font-medium\">60日均线</td><td>29.72</td></tr><tr><td class=\"font-medium\">涨跌幅</td><td>-0.33%</td></tr><tr><td class=\"font-medium\">成交额</td><td>3606492</td></tr><tr><td class=\"font-medium\">总市值</td><td>7438.3亿</td></tr><tr><td class=\"font-medium\">振幅</td><td>0.00%</td></tr>", "601965.SH": "<tr><td class=\"font-medium\">KDJ-J</td><td>7.73</td></tr><tr><td class=\"font-medium\">MACD-DIF</td><td>0.0654</td></tr><tr><td class=\"font-medium\">收盘价</td><td>14.40</td></tr><tr><td class=\"font-medium\">60日均线</td><td>14.20</td></tr><tr><td class=\"font-medium\">涨跌幅</td><td>-0.35%</td></tr><tr><td class=\"font-medium\">成交额</td><td>134195</td></tr><tr><td class=\"font-medium\">总市值</td><td>144.4亿</td></tr><tr><td class=\"font-medium\">振幅</td><td>0.00%</td></tr>", "601328.SH": "<tr><td class=\"font-medium\">KDJ-J</td><td>10.12</td></tr><tr><td class=\"font-medium\">MACD-DIF</td><td>0.1250</td></tr><tr><td class=\"font-medium\">收盘价</td><td>8.69</td></tr><tr><td class=\"font-medium\">60日均线</td><td>8.27</td></tr><tr><td class=\"font-medium\">涨跌幅</td><td>-0.80%</td></tr><tr><td class=\"font-medium\">成交额</td><td>1800157</td></tr><tr><td class=\"font-medium\">总市值</td><td>7678.8亿</td></tr><tr><td class=\"font-medium\">振幅</td><td>0.00%</td></tr>", "601398.SH": "<tr><td class=\"font-medium\">KDJ-J</td><td>11.74</td></tr><tr><td class=\"font-medium\">MACD-DIF</td><td>0.0908</td></tr><tr><td class=\"font-medium\">收盘价</td><td>8.81</td></tr><tr><td class=\"font-medium\">60日均线</td><td>8.54</td></tr><tr><td class=\"font-medium\">涨跌幅</td><td>-1.01%</td></tr><tr><td class=\"font-medium\">成交额</td><td>3197561</td></tr><tr><td class=\"font-medium\">总市值</td><td>31399.4亿</td></tr><tr><td class=\"font-medium\">振幅</td><td>0.00%</td></tr>", "605488.SH": "<tr><td class=\"font-medium\">KDJ-J</td><td>12.09</td></tr><tr><td class=\"font-medium\">MACD-DIF</td><td>1.3469</td></tr><tr><td class=\"font-medium\">收盘价</td><td>48.50</td></tr><tr><td class=\"font-medium\">60日均线</td><td>40.44</td></tr><tr><td class=\"font-medium\">涨跌幅</td><td>-1.08%</td></tr><tr><td class=\"font-medium\">成交额</td><td>1178755</td></tr><tr><td class=\"font-medium\">总市值</td><td>145.5亿</td></tr><tr><td class=\"font-medium\">振幅</td><td>0.00%</td></tr>"};
+    let kc, vc;
+
+    async function openChart(tsCode) {
+        const d = await SiteReports.loadStock(tsCode);
+        if (!d) return;
+        document.getElementById('modalTitle').textContent = tsCode + ' - ' + d.name;
+        document.getElementById('detailTable').innerHTML = '<table class="w-full text-sm mb-4"><tbody>' + (detailsData[tsCode] || '') + '</tbody></table>';
+        document.getElementById('chartModal').style.display = 'block';
+
+        requestAnimationFrame(() => { if (!SiteReports.isCurrent(d)) return;
+            if (kc) kc.dispose();
+            const cd = d.candlestick.map(c => ({value: [c[1], c[2], c[4], c[3]], itemStyle: {color: c[2]>=c[1]?'#ef4444':'#22c55e', color0: c[2]>=c[1]?'#ef4444':'#22c55e', borderColor: c[2]>=c[1]?'#ef4444':'#22c55e', borderColor0: c[2]>=c[1]?'#ef4444':'#22c55e'}}));
+            kc = echarts.init(document.getElementById('klineChart'));
+            kc.setOption({
+                title: { text: 'K线图', left: 'center', textStyle: { fontSize: 14 } },
+                tooltip: { trigger: 'axis', axisPointer: { type: 'cross' } },
+                grid: { left: '8%', right: '8%', top: '50px', bottom: '30px' },
+                xAxis: { type: 'category', data: d.dates, axisTick: { alignWithLabel: true } },
+                yAxis: { type: 'value', scale: true },
+                series: [{ type: 'candlestick', name: 'K线', data: cd, itemStyle: { color: '#ef4444', color0: '#22c55e', borderColor: '#ef4444', borderColor0: '#22c55e' } }]
+            });
+
+            if (vc) vc.dispose();
+            const vd = d.volume.map(v => ({ value: v.value, itemStyle: { color: v.is_double ? '#a855f7' : '#3b82f6' } }));
+            vc = echarts.init(document.getElementById('volumeChart'));
+            vc.setOption({
+                tooltip: { trigger: 'axis', formatter: function(params) {
+                    const i = params[0].dataIndex;
+                    const vol = d.volume[i];
+                    return params[0].axisValue + '<br/>成交额: ' + params[0].value.toFixed(2) + ' 万元<br/>是否倍量: ' + (vol.is_double ? '是' : '否');
+                }},
+                grid: { left: '8%', right: '8%', top: '40px', bottom: '30px' },
+                xAxis: { type: 'category', data: d.dates, show: false },
+                yAxis: { type: 'value' },
+                series: [{ type: 'bar', data: vd }]
+            });
+
+
+        });
+    }
+
+    function closeModal() { SiteReports.cancel(); document.getElementById('chartModal').style.display = 'none'; }
+    window.onclick = function(e) { if (e.target == document.getElementById('chartModal')) document.getElementById('chartModal').style.display = 'none'; }
+    </script>
+</body>
+</html>

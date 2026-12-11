@@ -1,8 +1,8 @@
 {
  "name": "沪深300",
  "ts_code": "510300.SH",
- "last_date": "20261210",
- "last_price": 4.093,
+ "last_date": "20261211",
+ "last_price": 4.067,
  "phase": "WAIT_GATE",
  "action_label": "等待估值门",
  "action_color": "#95a5a6",
@@ -16,12 +16,12 @@
  "next_trigger": null,
  "next_trigger_pct": null,
  "next_desc": "门开后投第1份",
- "pe_ttm": 13.5064,
- "pe_pct": 74.32,
- "pe_date": "20261210",
- "previous_pe_ttm": 13.484,
- "previous_pe_pct": 74.16,
- "previous_pe_date": "20261209",
+ "pe_ttm": 13.4254,
+ "pe_pct": 73.04,
+ "pe_date": "20261211",
+ "previous_pe_ttm": 13.5064,
+ "previous_pe_pct": 74.32,
+ "previous_pe_date": "20261210",
  "budget_remaining": 20000.0,
  "gate_enabled": true,
  "gate_open": false,
@@ -48,7 +48,6 @@
  },
  "chart": {
   "dates": [
-   "20211130",
    "20211201",
    "20211202",
    "20211203",
@@ -1267,10 +1266,10 @@
    "20261207",
    "20261208",
    "20261209",
-   "20261210"
+   "20261210",
+   "20261211"
   ],
   "close": [
-   4.4428,
    4.4546,
    4.4636,
    4.5043,
@@ -2489,10 +2488,10 @@
    4.063,
    4.088,
    4.069,
-   4.093
+   4.093,
+   4.067
   ],
   "pe_pct": [
-   42.2,
    43.5,
    44.6,
    48.8,
@@ -3711,7 +3710,8 @@
    75.0,
    74.9,
    74.2,
-   74.3
+   74.3,
+   73.0
   ],
   "buys": [],
   "sells": []

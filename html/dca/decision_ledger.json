@@ -2,7 +2,7 @@
   "version": 1,
   "etfs": {
     "红利低波": {
-      "current_week": "20261204",
+      "current_week": "20261211",
       "weeks": {
         "20260918": {
           "signal_week": "20260918",
@@ -104,6 +104,16 @@
           "action_label": "持有（仓位50%）",
           "weekly_j": 73.27,
           "recorded_at": "2026-12-04 12:18:43",
+          "source": "live",
+          "confirmation_rule": "exchange_week_close_v2",
+          "sell_policy": null
+        },
+        "20261211": {
+          "signal_week": "20261211",
+          "action": "hold",
+          "action_label": "持有（仓位50%）",
+          "weekly_j": 67.11,
+          "recorded_at": "2026-12-11 12:22:03",
           "source": "live",
           "confirmation_rule": "exchange_week_close_v2",
           "sell_policy": null
@@ -1208,7 +1218,7 @@
       }
     },
     "纳指100": {
-      "current_week": "20261204",
+      "current_week": "20261211",
       "weeks": {
         "20261009": {
           "signal_week": "20261009",
@@ -1293,6 +1303,17 @@
           "confirmation_rule": "exchange_week_close_v2",
           "sell_policy": "weekly_aggregate_next_open_v1",
           "sell_orders": []
+        },
+        "20261211": {
+          "signal_week": "20261211",
+          "action": "buy",
+          "action_label": "R12 建议定投(0x)",
+          "weekly_j": 9.87,
+          "recorded_at": "2026-12-11 12:22:03",
+          "source": "live",
+          "confirmation_rule": "exchange_week_close_v2",
+          "sell_policy": "weekly_aggregate_next_open_v1",
+          "sell_orders": []
         }
       },
       "superseded_decisions": [
@@ -1310,7 +1331,7 @@
       ]
     },
     "标普500": {
-      "current_week": "20261204",
+      "current_week": "20261211",
       "weeks": {
         "20261009": {
           "signal_week": "20261009",
@@ -1395,6 +1416,17 @@
           "confirmation_rule": "exchange_week_close_v2",
           "sell_policy": "weekly_aggregate_next_open_v1",
           "sell_orders": []
+        },
+        "20261211": {
+          "signal_week": "20261211",
+          "action": "hold_fully_invested",
+          "action_label": "R11 预算已投完·持有等卖",
+          "weekly_j": 33.45,
+          "recorded_at": "2026-12-11 12:22:03",
+          "source": "live",
+          "confirmation_rule": "exchange_week_close_v2",
+          "sell_policy": "weekly_aggregate_next_open_v1",
+          "sell_orders": []
         }
       },
       "superseded_decisions": [
@@ -1412,7 +1444,7 @@
       ]
     },
     "日经225": {
-      "current_week": "20261204",
+      "current_week": "20261211",
       "weeks": {
         "20261009": {
           "signal_week": "20261009",
@@ -1497,6 +1529,17 @@
           "confirmation_rule": "exchange_week_close_v2",
           "sell_policy": "weekly_aggregate_next_open_v1",
           "sell_orders": []
+        },
+        "20261211": {
+          "signal_week": "20261211",
+          "action": "buy",
+          "action_label": "R13 建议定投(0x)",
+          "weekly_j": 9.45,
+          "recorded_at": "2026-12-11 12:22:03",
+          "source": "live",
+          "confirmation_rule": "exchange_week_close_v2",
+          "sell_policy": "weekly_aggregate_next_open_v1",
+          "sell_orders": []
         }
       },
       "superseded_decisions": [
@@ -1514,7 +1557,7 @@
       ]
     },
     "德国DAX": {
-      "current_week": "20261204",
+      "current_week": "20261211",
       "weeks": {
         "20261009": {
           "signal_week": "20261009",
@@ -1595,6 +1638,17 @@
           "action_label": "R1 已卖50%·永久持有",
           "weekly_j": 19.55,
           "recorded_at": "2026-12-04 12:18:43",
+          "source": "live",
+          "confirmation_rule": "exchange_week_close_v2",
+          "sell_policy": "weekly_aggregate_next_open_v1",
+          "sell_orders": []
+        },
+        "20261211": {
+          "signal_week": "20261211",
+          "action": "buy",
+          "action_label": "R11 建议定投(1x)",
+          "weekly_j": 5.75,
+          "recorded_at": "2026-12-11 12:22:03",
           "source": "live",
           "confirmation_rule": "exchange_week_close_v2",
           "sell_policy": "weekly_aggregate_next_open_v1",

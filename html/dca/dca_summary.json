@@ -1,5 +1,5 @@
 {
-  "lastUpdate": "2026-12-11",
+  "lastUpdate": "2026-12-13",
   "etf_list": [
     {
       "name": "红利低波",
@@ -16,8 +16,8 @@
       "positions": [
         {
           "round_id": 1,
-          "shares": 68870.2362,
-          "avg_cost": 0.9439,
+          "shares": 69580.2386,
+          "avg_cost": 0.9422,
           "sell_stage": 0,
           "j_peak": 67.11,
           "dca_active": false,
@@ -27,11 +27,11 @@
           "action_label": "持有（仓位50%）",
           "action_color": "#3498db",
           "action_detail": "周线J=67.11，未触发100/0，维持当前仓位50%",
-          "return_pct": 72.93,
+          "return_pct": 74.71,
           "total_invested": 100000.0,
           "position_ratio": 0.495822,
           "target_ratio": null,
-          "portfolio_value": 172931.97
+          "portfolio_value": 174714.77
         }
       ],
       "last_date": "20261211",
@@ -39,28 +39,29 @@
       "weekly_j": 67.11,
       "weekly_k": 73.76,
       "weekly_d": 77.09,
-      "shares": 68870.2362,
-      "avg_cost": 0.9439,
-      "loss_pct": 72.93,
+      "shares": 69580.2386,
+      "avg_cost": 0.9422,
+      "loss_pct": 74.71,
       "total_invested": 100000.0,
-      "total_return": 72931.96,
-      "return_pct": 72.93,
+      "total_return": 74714.78,
+      "return_pct": 74.71,
       "trade_count": 18,
       "recent_trades": [
         {
           "date": "20261123",
           "action": "SELL",
           "price": 1.266,
-          "amount": 2390.45,
-          "shares": 1889.1384,
+          "amount": 2415.1,
+          "shares": 1908.614,
           "reason": "周线J=100.37>100，减到50%",
-          "total_shares": 68870.2362,
+          "total_shares": 69580.2386,
           "ratio_after": 0.5
         }
       ],
       "previous_week_date": "20261204",
       "previous_weekly_j": 73.26886818867519,
-      "weekly_j_change": -6.156686043218912
+      "weekly_j_change": -6.156686043218912,
+      "decision_source": "ledger"
     },
     {
       "name": "纳指100",
@@ -328,7 +329,8 @@
       ],
       "previous_week_date": "20261204",
       "previous_weekly_j": 15.888650775718226,
-      "weekly_j_change": -6.0146187658115835
+      "weekly_j_change": -6.0146187658115835,
+      "decision_source": "live_execution_state"
     },
     {
       "name": "标普500",
@@ -588,7 +590,8 @@
       ],
       "previous_week_date": "20261204",
       "previous_weekly_j": 34.48260010259018,
-      "weekly_j_change": -1.0286621881067646
+      "weekly_j_change": -1.0286621881067646,
+      "decision_source": "live_execution_state"
     },
     {
       "name": "日经225",
@@ -861,7 +864,8 @@
       ],
       "previous_week_date": "20261204",
       "previous_weekly_j": 13.518167598451868,
-      "weekly_j_change": -4.07232941437227
+      "weekly_j_change": -4.07232941437227,
+      "decision_source": "live_execution_state"
     },
     {
       "name": "德国DAX",
@@ -1095,7 +1099,8 @@
       ],
       "previous_week_date": "20261204",
       "previous_weekly_j": 19.549639889521323,
-      "weekly_j_change": -13.79487615192236
+      "weekly_j_change": -13.79487615192236,
+      "decision_source": "live_execution_state"
     }
   ]
 }

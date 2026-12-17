@@ -1,8 +1,8 @@
 {
  "name": "上证50",
  "ts_code": "510050.SH",
- "last_date": "20261216",
- "last_price": 2.846,
+ "last_date": "20261217",
+ "last_price": 2.841,
  "phase": "WAIT_GATE",
  "action_label": "等待估值门",
  "action_color": "#95a5a6",
@@ -16,12 +16,12 @@
  "next_trigger": null,
  "next_trigger_pct": null,
  "next_desc": "门开后投第1份",
- "pe_ttm": 11.8958,
- "pe_pct": 95.28,
- "pe_date": "20261216",
- "previous_pe_ttm": 11.8896,
- "previous_pe_pct": 95.12,
- "previous_pe_date": "20261215",
+ "pe_ttm": 11.8602,
+ "pe_pct": 94.16,
+ "pe_date": "20261217",
+ "previous_pe_ttm": 11.8958,
+ "previous_pe_pct": 95.28,
+ "previous_pe_date": "20261216",
  "budget_remaining": 20000.0,
  "gate_enabled": true,
  "gate_open": false,
@@ -48,7 +48,6 @@
  },
  "chart": {
   "dates": [
-   "20211206",
    "20211207",
    "20211208",
    "20211209",
@@ -1267,10 +1266,10 @@
    "20261211",
    "20261214",
    "20261215",
-   "20261216"
+   "20261216",
+   "20261217"
   ],
   "close": [
-   2.9352,
    2.9589,
    3.0044,
    3.0508,
@@ -2489,10 +2488,10 @@
    2.87,
    2.864,
    2.846,
-   2.846
+   2.846,
+   2.841
   ],
   "pe_pct": [
-   60.7,
    62.5,
    66.1,
    67.8,
@@ -3711,7 +3710,8 @@
    94.0,
    96.7,
    95.1,
-   95.3
+   95.3,
+   94.2
   ],
   "buys": [],
   "sells": []

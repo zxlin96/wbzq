@@ -4,7 +4,7 @@
   "investment_level_idx": 0,
   "red_bar_count": 0,
   "green_bar_count": 0,
-  "last_trade_date": "20261218",
+  "last_trade_date": "20261221",
   "last_bar_date": "20261217",
   "trades": [
     {
@@ -341,5 +341,5 @@
       "reason": "连续3根绿柱，确认趋势反转"
     }
   ],
-  "saved_at": "2026-12-20 10:10:49"
+  "saved_at": "2026-12-21 12:15:54"
 }

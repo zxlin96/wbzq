@@ -1,22 +1,36 @@
 {
   "schemaVersion": 2,
-  "lastUpdate": "2026-12-22 20:17:32 北京时间",
-  "generatedAt": "2026-12-22T20:17:32+08:00",
-  "totalStocks": 4,
+  "lastUpdate": "2026-12-23 20:18:15 北京时间",
+  "generatedAt": "2026-12-23T20:18:15+08:00",
+  "totalStocks": 2,
   "c154Stocks": null,
   "c432Stocks": null,
   "macdStocks": null,
-  "multiIndicatorStocks": 52,
+  "multiIndicatorStocks": 61,
   "latestCounts": {
-    "stockSelection": 4,
+    "stockSelection": 2,
     "c154Html": null,
     "c432Html": null,
     "macdHtml": null,
-    "multiIndicator": 52
+    "multiIndicator": 61
   },
-  "totalReports": 196,
-  "latestDate": "20261222",
+  "totalReports": 197,
+  "latestDate": "20261223",
   "reports": [
+    {
+      "date": "20261223",
+      "stockSelection": "html/20261223/stock_selection_20261223.html",
+      "c154Html": null,
+      "c432Html": null,
+      "macdHtml": null,
+      "industryTrend": "html/20261223/industry_total_amount_trend.html",
+      "j13Trend": "html/20261223/first_j13_step_daily_count.html",
+      "sentimentRebound": "html/20261223/sentiment_rebound_strategy.html",
+      "multiIndicator": "html/20261223/multi_indicator_selection_20261223.html",
+      "c154Result": null,
+      "c432Result": null,
+      "macdResult": null
+    },
     {
       "date": "20261222",
       "stockSelection": "html/20261222/stock_selection_20261222.html",

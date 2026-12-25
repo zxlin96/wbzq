@@ -1,11 +1,11 @@
 {
-  "position": 1.0,
+  "position": 3.0,
   "position_cost": 2000.0,
-  "investment_level_idx": 1,
+  "investment_level_idx": 2,
   "red_bar_count": 0,
-  "green_bar_count": 0,
-  "last_trade_date": "20261224",
-  "last_bar_date": "20261224",
+  "green_bar_count": 1,
+  "last_trade_date": "20261225",
+  "last_bar_date": "20261225",
   "trades": [
     {
       "date": "20260319",
@@ -349,7 +349,17 @@
       "j13_count": 2895,
       "threshold": 2837.2,
       "reason": "J13数量(2895)超过90%分位数(2837.2)"
+    },
+    {
+      "date": "20261225",
+      "action": "BUY",
+      "type": "倍投",
+      "amount": 4000,
+      "level": 2,
+      "j13_count": 3876,
+      "threshold": 2855.0,
+      "reason": "J13数量(3876)超过90%分位数(2855.0)"
     }
   ],
-  "saved_at": "2026-12-24 12:16:58"
+  "saved_at": "2026-12-25 12:15:03"
 }

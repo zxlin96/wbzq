@@ -1,8 +1,8 @@
 {
  "name": "中证1000",
  "ts_code": "512100.SH",
- "last_date": "20261224",
- "last_price": 2.473,
+ "last_date": "20261225",
+ "last_price": 2.422,
  "phase": "ACCUM",
  "action_label": "持有第3/10份",
  "action_color": "#2980b9",
@@ -12,23 +12,23 @@
  "n_parts": 10,
  "part_amount": 2000.0,
  "avg_cost": 2.3651,
- "vs_cost_pct": 4.56,
+ "vs_cost_pct": 2.41,
  "next_trigger": 2.208,
- "next_trigger_pct": -10.72,
+ "next_trigger_pct": -8.84,
  "next_desc": "再跌4.0%补1份@2.208",
- "pe_ttm": 35.2401,
- "pe_pct": 39.76,
- "pe_date": "20261224",
- "previous_pe_ttm": 34.8583,
- "previous_pe_pct": 38.800000000000004,
- "previous_pe_date": "20261223",
+ "pe_ttm": 34.4904,
+ "pe_pct": 37.68,
+ "pe_date": "20261225",
+ "previous_pe_ttm": 35.2401,
+ "previous_pe_pct": 39.76,
+ "previous_pe_date": "20261224",
  "budget_remaining": 14000.0,
  "gate_enabled": true,
  "gate_open": true,
  "wallet": 14000.0,
- "holding_value": 6273.75,
- "total_assets": 20273.75,
- "total_profit": 273.75,
+ "holding_value": 6144.36,
+ "total_assets": 20144.36,
+ "total_profit": 144.36,
  "n_trades": 3,
  "n_rounds": 0,
  "trades": [
@@ -76,7 +76,6 @@
  },
  "chart": {
   "dates": [
-   "20211213",
    "20211214",
    "20211215",
    "20211216",
@@ -1295,10 +1294,10 @@
    "20261221",
    "20261222",
    "20261223",
-   "20261224"
+   "20261224",
+   "20261225"
   ],
   "close": [
-   3.1106,
    3.1186,
    3.1079,
    3.1186,
@@ -2517,10 +2516,10 @@
    2.551,
    2.499,
    2.441,
-   2.473
+   2.473,
+   2.422
   ],
   "pe_pct": [
-   32.7,
    32.8,
    32.3,
    34.2,
@@ -3739,7 +3738,8 @@
    48.6,
    41.7,
    38.8,
-   39.8
+   39.8,
+   37.7
   ],
   "buys": [
    [

@@ -1,5 +1,5 @@
 {
-  "lastUpdate": "2026-12-25",
+  "lastUpdate": "2026-12-27",
   "etf_list": [
     {
       "name": "红利低波",
@@ -49,7 +49,8 @@
       "recent_trades": [],
       "previous_week_date": "20261218",
       "previous_weekly_j": 57.17736604290258,
-      "weekly_j_change": 6.164525349532369
+      "weekly_j_change": 6.164525349532369,
+      "decision_source": "ledger"
     },
     {
       "name": "纳指100",
@@ -295,7 +296,8 @@
       ],
       "previous_week_date": "20261218",
       "previous_weekly_j": 29.040046301215014,
-      "weekly_j_change": 39.402768245153936
+      "weekly_j_change": 39.402768245153936,
+      "decision_source": "live_execution_state"
     },
     {
       "name": "标普500",
@@ -514,7 +516,8 @@
       ],
       "previous_week_date": "20261218",
       "previous_weekly_j": 35.96170491578222,
-      "weekly_j_change": 25.394934769255556
+      "weekly_j_change": 25.394934769255556,
+      "decision_source": "live_execution_state"
     },
     {
       "name": "日经225",
@@ -765,7 +768,8 @@
       ],
       "previous_week_date": "20261218",
       "previous_weekly_j": 31.102090594791918,
-      "weekly_j_change": 8.68317112762955
+      "weekly_j_change": 8.68317112762955,
+      "decision_source": "live_execution_state"
     },
     {
       "name": "德国DAX",
@@ -1006,7 +1010,8 @@
       ],
       "previous_week_date": "20261218",
       "previous_weekly_j": 0.6986851991117291,
-      "weekly_j_change": 25.150815041663684
+      "weekly_j_change": 25.150815041663684,
+      "decision_source": "live_execution_state"
     }
   ]
 }

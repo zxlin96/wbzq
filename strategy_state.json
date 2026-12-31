@@ -1,11 +1,11 @@
 {
   "position": 23.0,
   "position_cost": 2000.0,
-  "investment_level_idx": 3,
-  "red_bar_count": 0,
-  "green_bar_count": 1,
-  "last_trade_date": "20261230",
-  "last_bar_date": "20261230",
+  "investment_level_idx": 0,
+  "red_bar_count": 1,
+  "green_bar_count": 0,
+  "last_trade_date": "20261231",
+  "last_bar_date": "20261231",
   "trades": [
     {
       "date": "20260319",
@@ -391,5 +391,5 @@
       "reason": "J13数量(3401)超过90%分位数(3064.8)"
     }
   ],
-  "saved_at": "2026-12-30 12:16:36"
+  "saved_at": "2026-12-31 12:17:15"
 }
